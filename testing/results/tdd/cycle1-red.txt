@@ -1,0 +1,43 @@
+● Validation Warning:
+
+  Unknown option "coverageReporters" with value ["text", "text-summary", "html", "json-summary", "lcov"] was found.
+  This is probably a typing mistake. Fixing it will remove this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configuration
+
+● Validation Warning:
+
+  Unknown option "coverageReporters" with value ["text", "text-summary", "html", "json-summary", "lcov"] was found.
+  This is probably a typing mistake. Fixing it will remove this message.
+
+  Configuration Documentation:
+  https://jestjs.io/docs/configuration
+
+(node:1031) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL integration integration/seat-limit.test.mjs
+  ✕ TC-TDD-01 eleven seats are refused with the ten-seat limit message and nothing is held (242 ms)
+
+  ● TC-TDD-01 eleven seats are refused with the ten-seat limit message and nothing is held
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      36 |     .send({ show_id: show._id.toString(), seatIds: ids });
+      37 |
+    > 38 |   expect(res.status).toBe(400);
+         |                      ^
+      39 |   expect(res.body.message).toMatch(/10 seats/);
+      40 |
+      41 |   const locked = await Seat.find({ locked_by: user._id });
+
+      at Object.<anonymous> (integration/seat-limit.test.mjs:38:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        2.107 s
+Ran all test suites matching /integration\/seat-limit/i.
