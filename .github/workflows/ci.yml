@@ -44,6 +44,20 @@ jobs:
           npm install --no-save --prefix . eslint@9 @eslint/js@9 globals
           npx eslint backend --format stylish | tee lint-backend.txt
 
+      # testing/component/catalogue.test.mjs imports a transpiled copy of the
+      # client's seat-validation.ts from testing/.tsbuild, which is generated and
+      # not committed. Without this step the component project cannot load, which
+      # is why the workflow as previously committed could not reproduce its own
+      # recorded green run. The script reads typescript from the frontend's
+      # node_modules, so it is installed at the root and linked into place.
+      - name: Build the client logic the component cases import
+        run: |
+          npm install --no-save typescript@5
+          mkdir -p Frontend/tazkarty-frontend/node_modules
+          ln -sfn ../../../node_modules/typescript Frontend/tazkarty-frontend/node_modules/typescript
+          cd testing
+          node tools-build-client-logic.mjs
+
       - name: Functional suite (component, integration, system, acceptance)
         working-directory: testing
         run: |
