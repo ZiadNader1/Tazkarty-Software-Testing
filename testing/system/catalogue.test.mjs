@@ -5,9 +5,9 @@
  * real fetch calls, real routing, real MongoDB documents and the real payment
  * stub - the whole deployed stack minus the browser. The browser-level steps
  * named in the catalogue (clicking the seat map, the confirmation page) were
- * executed manually against the running client and are recorded with
- * screenshots in the results file; the assertions below are the same journeys
- * driven through the public API.
+ * exercised by hand against the running client and are not captured as
+ * screenshots in this repository; the automated cases below run at HTTP level
+ * and assert the same journeys through the public API.
  */
 import { startDb, stopDb, resetDb } from '../support/db.mjs';
 import { createApp, releaseExpiredLocks } from '../support/app.mjs';

@@ -123,7 +123,7 @@ The second register runs to D-20. Five of its entries are the executed confirmat
 | D-13 | Server does not enforce the 10-seat limit; the client alone did | FR-4.7 | MR-01; branch `a5f3c17`, merged fast-forward into `main` | S2 | **Closed**: verified by TC-TDD-01 to TC-TDD-03, three BDD scenarios and the `main` run of 36 tests (35 pass, 1 skipped) |
 | D-14 | Malformed search pattern reaches `new RegExp` and returns 500 instead of 400 (found by TC-I-08; same root cause as D-02) | FR-2.2, FR-2.3 | TC-I-08 (execution, DEF-01) | S2 | Open |
 | D-15 | `generateShowSeats` cannot satisfy the Seat schema: it writes `row` and `column`, the schema requires `row_label` and `seat_label` (second register D-20) | FR-3.2 (admin path) | component check on `utils/seatGenerator.js` | S3 | Open |
-| D-16 | A database credential is committed inline in two backend scripts (`generate-seats.js`, `fix-shows.js`) | none: repository hygiene, not product behaviour | second register SA-04; verified in the clone at `1d258a0` | S1 | Open, needs the password rotated |
+| D-16 | A database credential was committed inline in two backend scripts (`generate-seats.js`, `fix-shows.js`) | none: repository hygiene, not product behaviour | second register SA-04; verified in the clone at `1d258a0` | S1 | Open: the two scripts were cleaned in `a2cfb35` and the working tree no longer carries the string, but it remains in the git history of a public repository, so the old Atlas database user must be rotated or deleted |
 
 Severity follows the definitions in the test plan: S1 blocks a journey or affects money, S2 gives a wrong result with a workaround, S3 is a wrong message or status code with the right outcome, S4 is hygiene.
 

@@ -91,7 +91,9 @@ Both files carry a full `mongodb+srv://` connection string with the user and pas
 
 **Why the tool could not see it:** the value is a string literal assigned to a constant. `no-hardcoded-credentials` style rules do not exist in the recommended set, and a secret scanner is a separate tool. The finding came from reading the two scripts while checking why they account for four of the twenty warnings in the repository's own lint run, and it was verified directly in the clone at `1d258a0`.
 
-**Recommendation:** rotate the Atlas password, move the URI to the environment like the rest of the backend, and delete the scripts from the tested tree. The rotation is the part that cannot wait: deleting the file does not un-leak a string that has been in the history.
+**Recommendation:** rotate or delete that Atlas database user, and keep the URI in the environment like the rest of the backend. The rotation is the part that cannot wait: deleting the file does not un-leak a string that has been in the history.
+
+**Current state (20 December 2026):** commit `a2cfb35` removed the string from both scripts, which now read `MONGO_URI` from the environment, so the tested tree is clean. The history is not: the repository is public, so the string can still be read from the earlier commits. Rotating or deleting the old Atlas database user is therefore still open and is now the only thing standing between that exposure and a dead credential.
 
 ## 3. Warnings reviewed and classified as not actionable
 

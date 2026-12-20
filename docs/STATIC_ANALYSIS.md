@@ -36,9 +36,10 @@ and TC-C-12 pins the intended policy so the gap stays visible.
 **SA-04 the four debug and repair scripts at the backend root** (`fix-seats.js`,
 `debug_seatmap.js`, `debug_check_seats.js`, `fix-seats.js` variants) are linted as application
 code and account for four of the twenty warnings. They are not application code and two of them
-(`fix-shows.js`, `generate-seats.js`) carry a hardcoded Atlas connection string with
-credentials. Recommendation: delete them from the tested tree, or move them to `tools/` and add
-them to the ignore list.
+(`fix-shows.js`, `generate-seats.js`) carried a hardcoded Atlas connection string with
+credentials until commit `a2cfb35`, which removed the string and made both scripts read
+`MONGO_URI` from the environment. The tested tree is clean; the history is not, and the
+repository is public, so the old Atlas database user needs rotating or deleting.
 
 ## Noise (reported, not a defect)
 
@@ -50,7 +51,7 @@ them to the ignore list.
   `User` only for its side effect of registering the model, which works but hides the
   dependency.
 - The debug scripts' warnings (SA-04) are noise in the sense that they are not part of the SUT,
-  but they are a real risk while they still hold production credentials.
+  but the credential they used to carry is still readable in the git history.
 - Style rules (quotes, semicolons, indentation) are deliberately not enabled: the project has no
   shared style config and a style-only report would bury the four findings above.
 
