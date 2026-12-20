@@ -1,5 +1,5 @@
 import Seat from "../models/Seat.js";
-import { SEAT_LIMIT_MESSAGE } from "../utils/seatLimit.js";
+import { SEAT_LIMIT_MESSAGE, exceedsSeatLimit } from "../utils/seatLimit.js";
 
 // lock seats for 2 minutes
 const LOCK_DURATION = 2 * 60 * 1000;
@@ -9,9 +9,9 @@ export const lockSeats = async (req, res) => {
     const { seatIds } = req.body; // array of seat IDs
     const userId = req.user._id;
 
-    // FR-4.7: the same limit, checked here as well so this path cannot be used
-    // to hold an unlimited number of seats.
-    if (seatIds.length > 10) {
+    // FR-4.7: the same rule, from the same definition, so the two hold paths
+    // cannot drift apart.
+    if (exceedsSeatLimit(seatIds)) {
       return res.status(400).json({ message: SEAT_LIMIT_MESSAGE });
     }
 
