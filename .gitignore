@@ -36,3 +36,13 @@ testing/node_modules/
 testing/coverage/
 testing/.tsbuild/
 testing/results/*.log
+
+# test artifacts
+__pycache__/
+*.pyc
+testing/coverage/tmp/
+testing/coverage-before/tmp/
+testing/cov-client-*/tmp/
+testing/.tsbuild/
+node_modules
+Frontend/tazkarty-frontend/dist-dev/

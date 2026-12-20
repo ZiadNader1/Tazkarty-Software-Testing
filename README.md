@@ -1,3 +1,20 @@
+# CSC411 Software Testing project - Tazkarty
+
+**This repository is the CSC411 testing project.** The system under test is Tazkarty, a ticket
+reservation web application built earlier as a university project. The submitted report set -
+test plan, risk register, test design, execution results, defect register, performance
+experiment, test-first development record, CI evidence and the combined PDF - lives in
+[`CSC411/`](CSC411/README.txt). Start there.
+
+Run the functional suite with one command:
+
+```bash
+cd testing && npm install && npm test
+```
+
+The rest of this file is the original application README.
+
+---
 # Tazkarty - Smart AI Ticket Reservation System
 
 [![Live Demo](https://img.shields.io/badge/demo-live-green.svg)](https://tazkartyapp.netlify.app/)
@@ -221,17 +238,3 @@ Developed by **Ziad Nader**.
 
 ## License
 This project is for educational and portfolio purposes. All rights reserved.
-
----
-
-## CSC411 Software Testing project
-
-The submitted report set for the CSC411 testing project lives in [`CSC411/`](CSC411/README.txt):
-the test plan, test design, execution results, defect register, performance experiment,
-test-first development record, CI evidence and the combined PDF.
-
-Run the functional suite with one command:
-
-```bash
-cd testing && npm install && npm test
-```
