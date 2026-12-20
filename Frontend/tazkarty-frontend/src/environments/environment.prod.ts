@@ -1,8 +1,8 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://tazkarty-smart-ai-ticket-reservation.onrender.com/api',
-  socketUrl: 'https://tazkarty-smart-ai-ticket-reservation.onrender.com',
-  uploadsUrl: 'https://tazkarty-smart-ai-ticket-reservation.onrender.com/uploads',
+  apiUrl: 'https://tazkarty-api.onrender.com/api',
+  socketUrl: 'https://tazkarty-api.onrender.com',
+  uploadsUrl: 'https://tazkarty-api.onrender.com/uploads',
   stripePublishableKey: 'pk_test_TYooMQauvdEDq54NiTphI7jx',
 
   features: {
