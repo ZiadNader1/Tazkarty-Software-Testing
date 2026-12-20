@@ -1,0 +1,167 @@
+=== integration ===
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:25.714Z"}
+✔ I1 hold persisted (79.633437ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:25.742Z"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"locked","locked_by":"444444444444444444444444","locked_until":"2026-12-20T04:59:25.742Z","createdAt":"2026-12-20T
+✖ I2 active lock excluded (20.670043ms)
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:57:25.758Z","updatedAt":"2026-12-20T04
+✔ I3 expired hold released (22.346413ms)
+GET seat-lock/available/222222222222222222222222 200 []
+POST seat-lock/lock 400 {"message":"Some seats are not available"}
+✔ I4 booked unavailable (15.88514ms)
+POST reviews 500 {"message":"Review validation failed: rating: Path `rating` (6) is more than maximum allowed value (5)."}
+✖ I5 invalid review creation (13.936003ms)
+POST reviews 201 {"user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":3,"_id":"6b276035b6e292ee852b81c6","createdAt":"2026-12-20T04:57:25.817Z","updatedAt":"2026-12-20T04:57:25.817Z","__v":0}
+PUT reviews/6b276035b6e292ee852b81c6 200 {"_id":"6b276035b6e292ee852b81c6","user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":6,"createdAt":"2026-12-20T04:57:25.817Z","updatedAt":"2026-12-20T04:57:25.823Z","__v":0}
+✖ I6 invalid edit rollback (21.075231ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276035326fc01759fcc941"}
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276035326fc01759fcc941"}
+✖ I7 restricted customer (15.463757ms)
+POST promocodes/apply 400 {"message":"Promo not started yet"}
+✔ I8 future promotion (11.377315ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D000 (9.279318ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D001 (8.720354ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D010 (8.746181ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D011 (7.790241ms)
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ D100 (8.008853ms)
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ D101 (7.682731ms)
+POST promocodes/apply 400 {"message":"Promo usage limit reached"}
+✔ D110 (9.662234ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276035326fc01759fcc9bf"}
+✔ D111 (10.585707ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 12
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.02071
+
+✖ failing tests:
+
+test at backend/qa/api.mjs:70:63
+✖ I2 active lock excluded (20.670043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   '333333333333333333333333'
+  + ]
+  - []
+  
+      at I2 active lock excluded (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:41:59)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at backend/qa/api.mjs:70:63
+✖ I5 invalid review creation (13.936003ms)
+  AssertionError [ERR_ASSERTION]: Expected 4xx, received 500
+      at clientError (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:37:29)
+      at I5 invalid review creation (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:44:41)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at backend/qa/api.mjs:70:63
+✖ I6 invalid edit rollback (21.075231ms)
+  AssertionError [ERR_ASSERTION]: Expected 4xx, received 200
+      at clientError (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:37:29)
+      at I6 invalid edit rollback (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:45:75)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at backend/qa/api.mjs:70:63
+✖ I7 restricted customer (15.463757ms)
+  AssertionError [ERR_ASSERTION]: Expected 4xx, received 200
+      at clientError (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:37:29)
+      at I7 restricted customer (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/api.mjs:46:115)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+Failed integration
+=== system ===
+GET events/111111111111111111111111 200 {"is_active":true,"championship_type":"Generic","is_featured":false,"_id":"111111111111111111111111","title":"QA Concert","id":"111111111111111111111111"}
+GET events/666666666666666666666666 404 {"message":"Event not found"}
+✔ S1 catalog (56.755503ms)
+POST seat-lock/lock 401 {"error":"Not authorized, no token!"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:57:26.238Z","updatedAt":"2026-12-20T04
+✔ S2 guest (20.658727ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:26.266Z"}
+POST seat-lock/lock 400 {"message":"Some seats are not available"}
+POST seat-lock/unlock 200 {"message":"Seats unlocked"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:57:26.258Z","updatedAt":"2026-12-20T04
+✔ S3 double selection (33.023059ms)
+POST reviews 201 {"user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":1,"_id":"6b276036b6e292ee852b81e3","createdAt":"2026-12-20T04:57:26.295Z","updatedAt":"2026-12-20T04:57:26.295Z","__v":0}
+PUT reviews/6b276036b6e292ee852b81e3 200 {"_id":"6b276036b6e292ee852b81e3","user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":5,"createdAt":"2026-12-20T04:57:26.295Z","updatedAt":"2026-12-20T04:57:26.299Z","__v":0}
+GET reviews/6b276036b6e292ee852b81e3 200 {"_id":"6b276036b6e292ee852b81e3","user_id":{"_id":"444444444444444444444444","email":"444444444444444444444444@example.invalid","name":"QA4"},"event_id":"111111111111111111111111","rating":5,"createdAt":"2026-12-20T04:57:26.295Z","updatedAt":"2026-12-20T04:57:26.299Z",
+DELETE reviews/6b276036b6e292ee852b81e3 200 {"message":"Review deleted"}
+GET reviews/6b276036b6e292ee852b81e3 404 {"message":"Review not found"}
+✔ S4 review lifecycle (26.086559ms)
+POST promocodes/apply 404 {"message":"Invalid code"}
+✔ S5 unknown offer (9.90014ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.280389
+=== acceptance ===
+GET events/111111111111111111111111 200 {"is_active":true,"championship_type":"Generic","is_featured":false,"_id":"111111111111111111111111","title":"QA Concert","id":"111111111111111111111111"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:57:26.581Z","updatedAt":"2026-12-20T04
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:26.615Z"}
+✔ A1 Given a concert When I select its available seat Then I receive a hold deadline (66.687095ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:26.632Z"}
+POST seat-lock/unlock 200 {"message":"Seats unlocked"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:57:26.626Z","updatedAt":"2026-12-20T04
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T04:59:26.645Z"}
+✔ A2 Given my hold When released Then another fan can reserve (27.691208ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276036074deae1e53a0e28"}
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ A3 Given a promotion When it expires Then the previous discount is unavailable (19.579524ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 136.683625

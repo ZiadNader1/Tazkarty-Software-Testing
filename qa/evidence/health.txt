@@ -1,0 +1,1 @@
+{"message":"🎟️ Tazkarty API is running","version":"2.0.0","features":["Stripe Payments","Socket.IO Notifications","Auto Seat Unlocking"]}
