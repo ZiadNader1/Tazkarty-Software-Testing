@@ -127,7 +127,7 @@ One sentence ties this report to the pipeline document: the CI pipeline lints th
 
 ## 6. Two runs, two configurations
 
-The same commit was linted twice, by different people with different tools. Both results are real, and they are not interchangeable.
+The same commit was linted twice, with two configurations, on two occasions: once for this review and once by the repository's own gate as the pipeline runs it. Both results are real, and they are not interchangeable.
 
 | | This report | The repository's own run |
 |---|---|---|
@@ -141,9 +141,9 @@ The same commit was linted twice, by different people with different tools. Both
 
 **Why this report stays the primary one.** It covers both codebases, it is the run with raw output for each, and its findings are the ones the defect register carries. The second run is quoted here because it is evidence about the project rather than only about the code: a quality gate that reports one error and lets it stand is a gate in name.
 
-**The numbering does not line up, and that is worth saying once.** The two reports both use `SA-nn`, and from the third finding onwards they mean different things.
+**The numbering does not line up, and that is worth saying once.** Both runs number their findings `SA-nn`, and from the third finding onwards the numbers mean different things.
 
-| Their ID | Their finding | Where it sits in this report |
+| The other run's ID | Its finding | Where it sits in this report |
 |----------|---------------|------------------------------|
 | SA-01 | Duplicate key in the seat schema | SA-01, defect D-01 |
 | SA-02 | Unescaped input in `new RegExp` | SA-02, defects D-02 and D-14 |

@@ -5,7 +5,7 @@
 **Date:** 20 December 2026
 **Course:** CSC411 Software Testing
 **System under test:** Tazkarty - Smart AI Ticket Reservation System
-**Repository:** `ZiadNader1/Tazkarty-Smart-Ai-Ticket-reservation-system-`
+**Submission repository:** `ZiadNader1/Tazkarty-Software-Testing` (private; see the submission note in section 1)
 **Commit under test:** `1d258a0` ("fix: update backend URL to new Render deployment") for the functional cycle; `main` additionally carries the merged seat-limit fix
 
 This README is the entry point for the submitted project. It says what the system is, how to install and run it, the single command that runs the tests, who did what, and where every artifact in the submission lives. The testing documents themselves are listed in section 7 and each carries its own document ID.
@@ -16,7 +16,7 @@ This README is the entry point for the submitted project. It says what the syste
 
 | Item | Value |
 | --- | --- |
-| Repository | `ZiadNader1/Tazkarty-Smart-Ai-Ticket-reservation-system-` |
+| Submission repository | `ZiadNader1/Tazkarty-Software-Testing` - the SUT at `1d258a0` plus the CSC411 harness, the workflow and this documentation set. **Private**: an instructor link needs the repository made public or an invitation |
 | Commit under test | `1d258a0` (functional cycle); `main` HEAD includes the merged `feature/server-seat-limit` |
 | Backend | `tazkarty-backend` 2.0.0 (ES modules, Express 4, Mongoose 7) |
 | Frontend | `tazkarty-frontend` 0.0.0, Angular `^21.0.0`, CLI `^21.0.2`, Tailwind CSS |
@@ -28,6 +28,8 @@ This README is the entry point for the submitted project. It says what the syste
 Testing was carried out against a local instance built from this commit, because the deployed API was unreachable. That decision and its consequences are recorded in the test plan (CSC411-TP-01, section 6) and in risk RK-08.
 
 Two version discrepancies in the repository itself, recorded here so nobody is surprised by them: the root `README.md` badge says Angular 19 while `Frontend/tazkarty-frontend/package.json` pins Angular 21, and the same README says "MongoDB Latest" while `docker-compose.yml` pins `mongo:6`.
+
+**Submission note on access.** The repository holding this submission and its CI is `ZiadNader1/Tazkarty-Software-Testing` and it is private. An instructor who needs to read it has two routes: make the repository public for the grading window, or invite the instructor account as a reader. The two CI runs cited in CSC411-CI-01 and in the completion report are in that repository and are covered by the same access: a private run URL answers 404 to anyone who is not signed in with access, so the run evidence is only as available as the repository is.
 
 ---
 
@@ -45,8 +47,8 @@ Two version discrepancies in the repository itself, recorded here so nobody is s
 ### 3.1 Backend
 
 ```bash
-git clone https://github.com/ZiadNader1/Tazkarty-Smart-Ai-Ticket-reservation-system-.git
-cd Tazkarty-Smart-Ai-Ticket-reservation-system-/backend
+git clone https://github.com/ZiadNader1/Tazkarty-Software-Testing.git
+cd Tazkarty-Software-Testing/backend
 npm ci
 cp .env.example .env      # the repository has no .env.example; create .env by hand, see 3.3
 npm start                 # node server.js, listens on PORT (default 5000)
@@ -63,6 +65,8 @@ npm start                 # ng serve, http://localhost:4200
 ```
 
 The production build is `npm run build`, which writes to `dist/`. `netlify.toml` at the repository root publishes `dist/browser`.
+
+The test harness is a separate workspace in the same repository: `cd testing && npm ci` installs it, and section 5 gives the single command. The SUT source it tests is the `backend/` and `Frontend/` tree above, at commit `1d258a0` plus the merged seat-limit fix.
 
 ### 3.3 Environment variables
 

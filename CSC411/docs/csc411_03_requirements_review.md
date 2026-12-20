@@ -3,7 +3,7 @@
 **Document ID:** CSC411-RV-01
 **Version:** 1.0
 **Date:** 20 December 2026
-**Reviewers:** test analyst (author), test lead (review), automation engineer (evidence)
+**Reviewers:** the test analyst role (author), with the test lead and automation roles held by the same person
 **Basis:** requirement set FR-1.1 to FR-7.4, approved 20 December 2026; source code at commit `1d258a0`
 
 This is the static review of the requirements (activity B). Each item is a defect in the requirement set or in the code it describes, not a test failure. Items are classified as **ambiguity** (more than one reading), **contradiction** (two sources disagree), **missing rule** (behaviour the product needs but no requirement states) or **untestable** (no observable oracle). Every item names the file and, where possible, the line, and proposes a resolution. Findings that came from running a tool are in the static analysis report (CSC411-SA-01); this document covers the reading of the requirement text against the code.

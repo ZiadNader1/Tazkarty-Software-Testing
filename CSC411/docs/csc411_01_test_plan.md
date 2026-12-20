@@ -4,14 +4,14 @@
 **Version:** 1.0 (draft for approval)
 **Date:** 20 December 2026
 **System under test:** Tazkarty - Smart AI Ticket Reservation System (repository `ZiadNader1/Tazkarty-Smart-Ai-Ticket-reservation-system-`, commit `1d258a0`)
-**Prepared by:** CSC411 team (test lead, test analyst, automation and performance engineer)
+**Prepared by:** the test lead. The work was carried out by one person holding the brief's three roles; the role names below are kept because the artifact list is written in those terms
 **Approved by:** course instructor (pending)
 
 ---
 
 ## 1. Purpose of this plan
 
-This plan says how the team will verify and validate Tazkarty against the 48 numbered requirements in the approved SUT package (FR-1.1 to FR-7.4), what is tested and what is not, where and with which tools, who does what, when, and what must be true before testing starts and before a release recommendation can be written.
+This plan says how the testing will verify and validate Tazkarty against the 48 numbered requirements in the approved SUT package (FR-1.1 to FR-7.4), what is tested and what is not, where and with which tools, who does what, when, and what must be true before testing starts and before a release recommendation can be written.
 
 It covers activities A to H of the brief: planning and risk analysis (A), static testing (B), test design (C), test levels and types including a performance experiment (D), test-first development (E), defect management (F), automation and CI (G), and test completion (H).
 
@@ -34,7 +34,7 @@ The deployed API on Render did not answer on 20 December 2026 (two probes timed 
 | O2 | Find defects that a user would notice in the booking journey | At least one test cycle executed at all four levels; all defects logged with evidence |
 | O3 | Measure code coverage of two business-logic functions before and after adding tests | Statement and branch coverage reported twice per function, with remaining gaps explained |
 | O4 | Judge performance at three load levels against criteria fixed before the run | p95, throughput and error rate reported for 1, 10 and 30 users, with a pass/fail statement |
-| O5 | Leave the team with a repeatable automated suite and CI | One command runs the functional suite; CI green run and controlled red run captured as evidence |
+| O5 | Leave the project with a repeatable automated suite and CI | One command runs the functional suite; CI green run and controlled red run captured as evidence |
 
 ## 4. Scope
 
@@ -97,7 +97,7 @@ Black-box design is done before the implementation is inspected, and the design 
 | Browser | Chromium (Playwright) | Headless | Two contexts for the concurrency tests |
 | Load generator | Locust | Local process | Runs on the same machine; results interpreted with that limitation stated |
 
-The repository has no `.env.example`, so the team adds one and records every variable in the environment section of the final report.
+The repository has no `.env.example`, so one is added and every variable is recorded in the environment section of the final report.
 
 ### 7.1 Test data management
 
@@ -123,12 +123,12 @@ The repository has no `.env.example`, so the team adds one and records every var
 
 | Role | Member | Responsibilities |
 |------|--------|------------------|
-| Test lead | [member 1] | Plan, risk register, schedule, entry and exit decisions, go/no-go recommendation, liaison with the instructor |
-| Test analyst | [member 2] | Requirements review, test design, test case catalogue, traceability, defect triage |
-| Automation and performance engineer | [member 3] | Test harness, CI pipeline, Playwright and Locust runs, coverage measurement, evidence capture |
-| All members | all | Peer review of each other's test cases, execution of the acceptance cases, retrospective input |
+| Test lead | the author | Plan, risk register, schedule, entry and exit decisions, go/no-go recommendation, liaison with the instructor |
+| Test analyst | the author | Requirements review, test design, test case catalogue, traceability, defect triage |
+| Automation and performance engineer | the author | Test harness, CI pipeline, Playwright and Locust runs, coverage measurement, evidence capture |
+| All roles | the author | Every row above was carried out by the same person; no work is attributed to anyone else |
 
-The team has three members; if it runs with two, the test lead also owns the automation role and the schedule is re-cut accordingly.
+The plan was written for the brief's team of two to three members, with work divided by role. The work was carried out by one person holding all three roles, so the roles below describe what was done rather than who did it.
 
 ## 10. Schedule
 
@@ -141,7 +141,7 @@ Day 0 is the approval of the SUT package (20 December 2026). Working days are co
 | 2 | Requirements review and static analysis (B); findings triaged | Requirements review, static analysis report |
 | 3-4 | Black-box design (C): partitions, boundaries, decision table, state model; white-box measurement on the two chosen functions | Test design document with initial coverage figures |
 | 5-6 | Component and integration tests written and executed; defects logged | Test case catalogue filled in, defect reports |
-| 7 | System tests; concurrency case; acceptance cases agreed with the "customer" (the team acting as product owner) | Execution results, updated traceability |
+| 7 | System tests; concurrency case; acceptance cases agreed with the "customer" (the product owner role) | Execution results, updated traceability |
 | 8 | Performance experiment at 1, 10 and 30 users; criteria fixed before the run | Performance report |
 | 9 | TDD feature (E): at least three red-green-refactor cycles with Git history; ATDD cases and BDD scenarios | Feature branch, Git log, scenario files |
 | 10 | CI pipeline (G): green run and a controlled failing run; regression after fixes | CI evidence, regression results |
@@ -157,7 +157,7 @@ Day 0 is the approval of the SUT package (20 December 2026). Working days are co
 | The baseline fixture runs without manual edits | No open defect of severity 1 or 2 without a documented decision |
 | The hall used for seat testing has a fixed layout | Coverage measured for the two chosen functions, gaps explained |
 | The payment stub is confirmed to work end to end | Performance criteria met, or the gap explained with evidence |
-| The team can reset the database in under five minutes | Completion report written with a release recommendation and residual risk |
+| The database can be reset in under five minutes | Completion report written with a release recommendation and residual risk |
 
 ## 12. Defect management
 
@@ -168,7 +168,7 @@ Day 0 is the approval of the SUT package (20 December 2026). Working days are co
 | S3 Minor | Wrong message, wrong status code where the outcome is still correct, or a cosmetic problem | 500 instead of 400 for a malformed search string |
 | S4 Trivial | Wording, layout, code hygiene | Unused variable, misleading log message |
 
-Priority is set by the test lead with the product owner (the team). Every defect report carries: ID, title, requirement and test reference, environment, preconditions, steps, expected result, actual result, severity, status, evidence (screenshot, log, database dump) and the build under test. Fixed defects go through confirmation testing and a regression run of the affected level.
+Priority is set by the test lead, acting as the product owner role. Every defect report carries: ID, title, requirement and test reference, environment, preconditions, steps, expected result, actual result, severity, status, evidence (screenshot, log, database dump) and the build under test. Fixed defects go through confirmation testing and a regression run of the affected level.
 
 ## 13. Metrics and reporting
 

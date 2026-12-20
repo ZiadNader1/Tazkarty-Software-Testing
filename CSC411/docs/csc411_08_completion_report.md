@@ -34,7 +34,7 @@ In points:
 - Coverage: `PromoCode.js` reports 0 percent of functions covered while only the system cases run, and 100 percent of statements, branches and functions once TC-C-01 to TC-C-07 are added. The backend overall sits at 41.59 percent of statements, which is scope, not a gap: 13 of 48 requirements are out of scope by design.
 - Defects found: 16 in the register, 4 of them S1 and 5 S2. Thirteen were raised before execution (D-01 to D-13), one came from execution (D-14) and confirms what the static analysis predicted, one was found while building the suite (D-15), and one is the committed database credential (D-16). One is closed (D-13, fixed and merged), fifteen are open.
 - Test-first development: three acceptance cases committed before any code, three red-green-refactor cycles, a regression run of 33 tests, and three BDD scenarios passing in the same suite. The boundary case caught an off-by-one in the first guard and the third cycle caught a second entry point. The BDD scenarios drive the rule through the module the production code uses; TC-TDD-01 to TC-TDD-03 cover the same rule over HTTP.
-- CI: a green run of 5 suites and 33 tests, and a controlled failing run over the same selection that stopped at the failed assertion with a non-zero exit and exported no results table.
+- CI: a green run of 5 projects and 33 tests, and a controlled failing run over the same selection that stopped at the failed assertion with a non-zero exit and exported no results table. Both are recorded on GitHub Actions with run URLs, after two commits fixed a missing build step that would have made the first workflow fail on a clean checkout.
 - Still open: the countersignature criterion 7 requires, and the author's own reflection paragraphs. Nothing else in the package is outstanding.
 - Recommendation: GO WITH CONDITIONS, scoped to course use, with the conditions in 11.2.
 
@@ -70,7 +70,7 @@ Pass rate is passed divided by passed plus failed; a blocked case is neither. Bl
 
 | Defect fixed | Confirmation test | Regression set executed | Result |
 |--------------|-------------------|-------------------------|--------|
-| D-13, the server did not enforce the ten-seat limit | TC-TDD-01, TC-TDD-02, TC-TDD-03: eleven seats answer 400, ten answer 201, and the hold path obeys the same rule; plus the three BDD scenarios for the same rule | Branch at `30d6faa`: 33 tests, 32 pass, 1 skipped, catalogue unchanged at 28 pass, 1 fail, 1 blocked. After the fast-forward merge into `main`: 6 suites, 36 tests, 35 pass, 1 skipped, the three BDD scenarios included | Fixed, verified and merged. The functional cycle in section 4 ran on `1d258a0` before the merge, so the catalogue records the pre-fix behaviour while `main` does not |
+| D-13, the server did not enforce the ten-seat limit | TC-TDD-01, TC-TDD-02, TC-TDD-03: eleven seats answer 400, ten answer 201, and the hold path obeys the same rule; plus the three BDD scenarios for the same rule | Branch at `6d2d903`: 33 tests, 32 pass, 1 skipped, catalogue unchanged at 28 pass, 1 fail, 1 blocked. After the fast-forward merge into `main`: 6 suites, 36 tests, 35 pass, 1 skipped, the three BDD scenarios included | Fixed, verified and merged. The functional cycle in section 4 ran on `1d258a0` before the merge, so the catalogue records the pre-fix behaviour while `main` does not |
 
 The confirmation tests were written first and failed for the right reasons before the fix: TC-TDD-01 answered 201 where it expected 400, and TC-TDD-03 showed the hold path taking eleven seats. The one skipped test in every run is TC-C-10, the Angular-runtime case; the BDD scenarios are executed and green, as CSC411-TDD-01 section 5 records.
 
@@ -96,20 +96,20 @@ Sixteen defects are in the register: D-01 to D-13 raised before execution from t
 
 **D-02 - malformed search returns 500.** Search input is passed to `new RegExp` without escaping, and the controller's catch-all converts the syntax error into a 500. The same construction is used for the `team` and `stadium` filters because the code was copied between handlers, so the defect is repeated. Execution turned the prediction into D-14 with a failing case behind it.
 
-### 5.2 Crosswalk to the automation engineer's register
+### 5.2 Crosswalk to the second register
 
-The executable half of the project keeps its own register, numbered DEF-01 onwards. One defect is one row here, so their entries were matched against ours instead of being appended as new ones. Two of their eight were new to this register: the seat generator and the committed credential.
+The executable half of the project keeps a second register, numbered DEF-01 onwards. One defect is one row here, so those entries were matched against the existing rows instead of being appended as new ones. Two of the eight were new to this register: the seat generator and the committed credential.
 
-| Their ID | Their title | Our ID | Basis for the match |
+| Second register | Its title | This register | Basis for the match |
 |----------|-------------|--------|---------------------|
-| DEF-01 | Malformed search pattern returns 500 | D-14 | First execution defect; numbered D-14 by agreement, and their ID is not used in this register |
+| DEF-01 | Malformed search pattern returns 500 | D-14 | First execution defect; numbered D-14 in every document, and the DEF number is not used in this register |
 | D-15 | Expired hold at confirmation returns 500 instead of 400 | D-04 | Same root cause: a stubbed intent id passed to the real refund call. Execution confirmed it and supplied the inventory check |
 | D-16 | `Payment.status` cannot store `refunded` | D-04 | The second half of the same root cause, on FR-5.6. Kept as one row because one fix closes both |
-| D-17 | Two confirmation endpoints with different oracles | D-05 | Same defect. Severity differs: they rate it 2, we rate it S1 because a booking can be confirmed without payment |
+| D-17 | Two confirmation endpoints with different oracles | D-05 | Same defect. Severity differs: the second register rates it 2, this report rates it S1 because a booking can be confirmed without payment |
 | D-18 | Public promo check is case-sensitive | D-07 | Same defect, now confirmed by execution: `test10` returns 404 for a stored `TEST10` |
 | D-19 | Unauthenticated endpoints expose other users' data | D-10 | Same defect, with the four routers named and a token-less request as evidence |
-| D-20 | `generateShowSeats` cannot satisfy the Seat schema | D-15 | New to this register, added with their evidence |
-| SA-04 | Debug scripts carry a hardcoded Atlas URI | D-16 | New to this register. Their static analysis found it; it was verified in the clone at `1d258a0` before the row was written |
+| D-20 | `generateShowSeats` cannot satisfy the Seat schema | D-15 | New to this register, added with the evidence from that register |
+| SA-04 | Debug scripts carry a hardcoded Atlas URI | D-16 | New to this register. The second static analysis run found it; it was verified in the clone at `1d258a0` before the row was written |
 
 ## 6. Coverage
 
@@ -139,7 +139,7 @@ Coverage was measured with c8 over V8 data, because Jest cannot instrument this 
 | same | functions | 0 percent | 75 percent | `validateAll` |
 | `backend/src` overall | statements / branches / functions | 41.59 / 66.46 / 13.81 percent | same | scope: 21 route groups, of which five features and identity are under test |
 
-The statement figure before the component cases is the instructive one. 87.67 percent of `PromoCode.js` runs because the module is loaded and its top-level code executes, while 0 percent of its functions run. A team reading statements alone would conclude the promo rules were covered; the function counter and the uncovered lines (55 to 61 and 65 to 66, the two methods) are what show they were not. The same reading applies to the client module, where nothing imported it at all before TC-C-08 and TC-C-09.
+The statement figure before the component cases is the instructive one. 87.67 percent of `PromoCode.js` runs because the module is loaded and its top-level code executes, while 0 percent of its functions run. A reader looking at statements alone would conclude the promo rules were covered; the function counter and the uncovered lines (55 to 61 and 65 to 66, the two methods) are what show they were not. The same reading applies to the client module, where nothing imported it at all before TC-C-08 and TC-C-09.
 
 Per file, after the full catalogue, for the modules the five features actually reach:
 
@@ -249,7 +249,7 @@ These are true regardless of how the execution pass goes, and they belong in any
 | 3 | No open S2 defect in the five features without an agreed workaround | zero, or a written acceptance | **Not met as it stands** - D-02 and D-14 (one root cause), D-03 and D-10 are open S2; this needs a written acceptance or a fix before a release decision |
 | 4 | Every in-scope requirement has a result | 100 percent of covered requirements | **Met** - all 30 covered requirements carry an execution result in the traceability matrix |
 | 5 | Performance criteria met at all three load levels | section 7 thresholds | **Met** - AC-P1 to AC-P4 met at 1, 10 and 30 users; worst p95 61 ms, zero 5xx in 2587 requests, throughput rising to 62 req/s |
-| 6 | CI green on the final commit, with a recorded red run | both evidence items attached | **Met** - `.github/workflows/ci.yml`, a green run of 5 suites and 33 tests (32 pass, 1 skipped) and a controlled failing run that stopped at the failed assertion, both committed under `docs/ci/` and described in CSC411-CI-01 |
+| 6 | CI green on the final commit, with a recorded red run | both evidence items attached | **Met** on the recorded runs - `.github/workflows/ci.yml`, a green run of 5 suites and 33 tests (32 pass, 1 skipped) and a controlled failing run that stopped at the failed assertion, both committed under `docs/ci/` and described in CSC411-CI-01. Hosted runs on GitHub Actions: green https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158 (commit `2708152` on `main`, Success, 58 s, five projects, 33 tests, 32 passed, 1 skipped); controlled failure https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832 (commit `209dbf5` on `ci-controlled-failure`, Failure, 50 s, 1 failed, 31 passed, 1 skipped, exit code 1) |
 | 7 | Residual risk accepted in writing | signed by the test lead and the product owner | **Open** - the decision and its conditions are written in 11.2; the signature line is the one thing an agent cannot supply |
 
 ### 11.2 Decision
@@ -257,7 +257,7 @@ These are true regardless of how the execution pass goes, and they belong in any
 | Field | Value |
 |-------|-------|
 | Decision | **GO WITH CONDITIONS**, scoped to course use. This is the test lead's recommendation on the evidence in 11.1; it is not final until criterion 7 is signed |
-| Conditions attached | Rotate the Atlas credential and remove the two scripts (D-16) before the repository is shared outside the team. Fix D-04 and D-05 before any real payment path is enabled. Fix or remove the admin registration route (D-06) before the API is exposed beyond a local network. Record a written acceptance for the open S2 defects (D-02 and D-14, one root cause; D-03; D-10) or fix them. Merge `feature/server-seat-limit` so D-13 stops being a fix that ships nowhere. Keep the payment stub disclosed for as long as it is a stub |
+| Conditions attached | Rotate the Atlas credential and remove the two scripts (D-16) before the repository is shared outside this submission. Fix D-04 and D-05 before any real payment path is enabled. Fix or remove the admin registration route (D-06) before the API is exposed beyond a local network. Record a written acceptance for the open S2 defects (D-02 and D-14, one root cause; D-03; D-10) or fix them. Merge `feature/server-seat-limit` so D-13 stops being a fix that ships nowhere. Keep the payment stub disclosed for as long as it is a stub |
 | Decided by | test lead (recommendation), to be countersigned by the product owner |
 | Date | 20 December 2026 |
 
@@ -285,10 +285,10 @@ These are true regardless of how the execution pass goes, and they belong in any
 
 ### 12.3 Per activity
 
-| Activity | What we would keep | What we would change |
+| Activity | What I would keep | What I would change |
 |----------|--------------------|----------------------|
 | A Planning and risk analysis | The risk register's early-warning column: RK-01 (concurrency) and RK-05 (access control) both fired and both had a written response before they did | Give the schedule a stated date for the test basis freeze; the plan assumed documents would stop moving and they did not |
-| B Static testing | Two configurations, one strict for review and one matching the repository, and reporting both | Run the repository's own configuration first, so the gap between "our gate" and "their gate" is visible from the start |
+| B Static testing | Two configurations, one strict for review and one matching the repository, and reporting both | Run the repository's own configuration first, so the gap between the review's gate and the project's gate is visible from the start |
 | C Test design | Decision tables and boundary sets written from the requirement text before the code was read | Write the white-box cases against the module the coverage tool will measure, not against the layer above it |
 | D Levels and types | Four levels with an explicit rule for what belongs at each | Fix the load profile and the repeat count when the script is written, not when the report is |
 | E Test-first development | Acceptance cases committed before any implementation; the red state quoted in the report | One BDD scenario through to green before the other two were written, and the request URL asserted before the scenario runs |

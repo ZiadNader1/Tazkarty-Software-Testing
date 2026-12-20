@@ -3,7 +3,7 @@ Prepared 20 December 2026. One member: Ziad Nader Mahfouz Uqab (320230146).
 
 Contents
   docs/       Markdown sources and DOCX reading copies, one pair per document
-  combined/   CSC411_Combined_Submission.pdf - every artifact in brief order, 74 pages
+  combined/   CSC411_Combined_Submission.pdf - every artifact in brief order, 76 pages
   approval/   the SUT approval package, DOCX and PDF
   evidence/   raw ESLint and npm audit output cited by the static analysis report
   figures/    the performance chart embedded in the completion report
@@ -27,9 +27,13 @@ Documents
 Rebuild
   python3 tools/md2docx.py docs/<name>.md      # one DOCX from one Markdown file
   python3 tools/assemble_submission.py          # the combined DOCX and PDF
-  The combined script expects the files under /downloads and md2docx importable;
-  adjust the paths at the top of assemble_submission.py if the layout differs.
+
+Repository and CI
+  Submission repository: https://github.com/ZiadNader1/Tazkarty-Software-Testing (private)
+  Green run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158
+  Controlled-failure run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832
 
 Open items, stated in the documents themselves
   - go/no-go criterion 7 needs a signature (completion report 11.2)
   - the reflection page carries the author's three personal paragraphs unwritten
+  - the repository is private; an instructor link needs it made public or an invitation

@@ -19,7 +19,7 @@ Produced the numbered requirement set FR-1.1 to FR-7.4 (48 requirements) in the 
 
 ### 2. Contribution in my own words
 
-*Write here: what you actually spent the most time on, which artifact you consider yours rather than the team's, and one decision you made that changed the shape of the work.*
+*Write here: what you actually spent the most time on, which artifact you consider yours rather than the project's, and one decision you made that changed the shape of the work.*
 
 ### 3. Challenges
 
@@ -63,7 +63,7 @@ Every file below also has a `.docx` reading copy with the same base name.
 
 ### 2. Contribution in my own words
 
-*Write here: what you actually spent the most time on, which artifact you consider yours rather than the team's, and one decision you made that changed the shape of the work.*
+*Write here: what you actually spent the most time on, which artifact you consider yours rather than the project's, and one decision you made that changed the shape of the work.*
 
 ### 3. Challenges
 
@@ -95,7 +95,7 @@ Duplicate page 2 for each remaining member. The five headings are fixed by the b
 
 ## Appendix - Evidence available to every member
 
-Every claim in a reflection should be checkable against one of these. They are the same for the whole team.
+Every claim in a reflection should be checkable against one of these. The table is the same for every page.
 
 | Evidence | What it shows | Where it is |
 | --- | --- | --- |
