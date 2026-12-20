@@ -58,10 +58,11 @@ app.use(cors({
       process.env.FRONTEND_URL
     ].filter(Boolean).map(url => url.replace(/\/$/, "")); // Remove trailing slashes
 
-    // Allow Netlify subdomains and the explicit origins
+    // Allow Netlify, Vercel and Render subdomains plus the explicit origins
     const isAllowed = allowedOrigins.includes(origin) ||
       (origin && origin.endsWith('.netlify.app')) ||
-      (origin && origin.endsWith('.vercel.app'));
+      (origin && origin.endsWith('.vercel.app')) ||
+      (origin && origin.endsWith('.onrender.com'));
 
     if (!isAllowed) {
       console.log('Blocked by CORS:', origin);
