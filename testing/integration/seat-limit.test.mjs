@@ -55,3 +55,17 @@ test('TC-TDD-02 exactly ten seats are accepted (boundary)', async () => {
   expect(res.body.ticket.seats.length).toBe(10);
   expect(res.body.ticket.total_price).toBe(1000);
 });
+
+test('TC-TDD-03 the parallel seat-hold endpoint refuses eleven seats too', async () => {
+  const { show, seats } = await showWith12Seats();
+  const { token, user } = await makeUserToken();
+  const ids = seats.slice(0, 11).map((s) => s._id.toString());
+
+  const res = await request(server).post('/api/seat-lock/lock').set(auth(token)).send({ seatIds: ids });
+
+  expect(res.status).toBe(400);
+  expect(res.body.message).toMatch(/10 seats/);
+  const held = await Seat.find({ locked_by: user._id });
+  expect(held.length).toBe(0);
+  expect(show._id).toBeTruthy();
+});
