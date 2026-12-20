@@ -42,3 +42,16 @@ test('TC-TDD-01 eleven seats are refused with the ten-seat limit message and not
   expect(locked.length).toBe(0);
   expect(await ticketCount()).toBe(0);
 });
+
+test('TC-TDD-02 exactly ten seats are accepted (boundary)', async () => {
+  const { show, seats } = await showWith12Seats();
+  const { token } = await makeUserToken();
+  const ids = seats.slice(0, 10).map((s) => s._id.toString());
+
+  const res = await request(server).post('/api/bookings').set(auth(token))
+    .send({ show_id: show._id.toString(), seatIds: ids });
+
+  expect(res.status).toBe(201);
+  expect(res.body.ticket.seats.length).toBe(10);
+  expect(res.body.ticket.total_price).toBe(1000);
+});
