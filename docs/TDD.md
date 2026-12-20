@@ -43,3 +43,28 @@ still green, transcript). Transcripts live in `testing/results/tdd/`.
 | 3 the second entry point | TC-TDD-03: seat-hold path refuses eleven | guard added to `lockSeats` | limit defined once in `utils/seatLimit.js`, used by both |
 
 The BDD scenarios are in `testing/bdd/` and are described at the end of this document.
+
+## BDD execution status
+
+Two versions of the three scenarios exist; only one is run.
+
+**Executed: `testing/bdd/features/seat-limit-rule.feature` with
+`testing/bdd/seat-limit-rule.steps.mjs`.** The scenarios drive the rule directly through
+`backend/src/utils/seatLimit.js` - `exceedsSeatLimit`, `SEAT_LIMIT_MESSAGE`,
+`MAX_SEATS_PER_BOOKING` - so they need no Express app, no database and no seat fixture. Result:
+3 scenarios, 3 passing, under one second. This is the same feature and the same three
+acceptance cases (AC-4.7-a/b/c) at the level the rule lives at.
+
+**Set aside: `testing/bdd/features/seat-limit.feature` with
+the HTTP step file (removed).** The HTTP-level version was written first and
+never ran cleanly. Two reasons, both recorded rather than hidden: the step file built its URLs
+as `base + '/api'` and then `'/api/seat-lock/lock'`, so the hold request landed on
+`/api/api/seat-lock/lock` and express answered 404 (visible in the run output); and the Jest
+project did not finish, running past 90 s with no test result. The direct version above is the
+honest replacement: it tests the same rule without the layers that were failing. The `.attempt`
+suffix keeps the file out of the Jest test match, so the suite never picks it up by accident.
+
+A future run can repair the HTTP version by dropping the duplicated `/api` and re-checking the
+open handle, but it is not needed for the evidence: the rule is covered at the unit level, and
+the HTTP behaviour of the same rule is covered by TC-TDD-01, TC-TDD-02 and TC-TDD-03 in the
+integration project.

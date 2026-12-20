@@ -34,13 +34,19 @@ purpose (the expected message became `Email already exists - CONTROLLED FAILURE 
 EVIDENCE`), the same command was run with `--no-cache`, and the change was reverted with
 `git checkout` before anything was committed.
 
-`docs/ci/red-run.txt`:
+`docs/ci/red-run.txt` is the **same selection as the green run** (component, integration,
+system, acceptance):
 
 ```
 ✕ TC-I-01 POST /api/users/register twice with the same email: second is 400, one user stored
-Test Suites: 1 failed, 1 passed, 2 total
-Tests:       1 failed, 11 passed, 12 total
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 1 skipped, 31 passed, 33 total
 ```
+
+The transcript in this file is the full-selection run. A narrower run (the integration project
+alone, 2 suites and 12 tests) was used first to confirm the break quickly; it is not the
+evidence quoted here, and quoting it would have overstated the result by comparing a partial
+selection with the full one.
 
 Jest exits non-zero, so the workflow step fails and the job stops before the results export,
 which is the intended behaviour: a red suite must not produce a results table that looks
