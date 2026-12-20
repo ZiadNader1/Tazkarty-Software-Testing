@@ -1,0 +1,17 @@
+// ESLint 9 flat config for the Express API (activity B, static analysis).
+// Run from the repository root:
+//   cd testing && npx eslint --config eslint.backend.mjs ../backend
+import js from '@eslint/js';
+import globals from 'globals';
+
+export default [
+  { ignores: ['**/node_modules/**', '**/uploads/**'] },
+  {
+    files: ['**/*.js'],
+    languageOptions: { ecmaVersion: 2023, sourceType: 'module', globals: { ...globals.node } },
+    rules: {
+      ...js.configs.recommended.rules,
+      'no-unused-vars': ['warn', { args: 'none' }],
+    },
+  },
+];

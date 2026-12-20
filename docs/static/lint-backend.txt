@@ -1,0 +1,52 @@
+
+/tmp/taz/backend/debug_check_seats.js
+  6:8  warning  'User' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/debug_seatmap.js
+  4:8  warning  'Seat' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/fix-seats.js
+  6:8  warning  'Hall' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/controllers/EventCategoryController.js
+   27:12  warning  'err' is defined but never used  no-unused-vars
+   40:12  warning  'err' is defined but never used  no-unused-vars
+   56:12  warning  'err' is defined but never used  no-unused-vars
+   82:12  warning  'err' is defined but never used  no-unused-vars
+  100:12  warning  'err' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/controllers/adminController.js
+  6:7  warning  'generateToken' is assigned a value but never used  no-unused-vars
+
+/tmp/taz/backend/src/controllers/aiConversationController.js
+   9:8  warning  'Venue' is defined but never used    no-unused-vars
+  10:8  warning  'Stadium' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/controllers/bookingController.js
+   14:10  warning  'MAX_SEATS_PER_BOOKING' is defined but never used  no-unused-vars
+  234:14  warning  'e' is defined but never used                      no-unused-vars
+
+/tmp/taz/backend/src/controllers/recommendationController.js
+  41:9  warning  'eventCategory' is assigned a value but never used  no-unused-vars
+
+/tmp/taz/backend/src/controllers/trainController.js
+   9:8   warning  'mongoose' is defined but never used  no-unused-vars
+  24:18  warning  'err' is defined but never used       no-unused-vars
+
+/tmp/taz/backend/src/controllers/userController.js
+  219:14  warning  'err' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/middleware/adminMiddleware.js
+  20:18  warning  'error' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/middleware/authMiddleware.js
+  33:12  warning  'error' is defined but never used  no-unused-vars
+
+/tmp/taz/backend/src/models/Seat.js
+  8:7  error  Duplicate key 'ref'  no-dupe-keys
+
+/tmp/taz/backend/src/utils/sendEmail.js
+  20:11  warning  'info' is assigned a value but never used  no-unused-vars
+
+✖ 21 problems (1 error, 20 warnings)
+

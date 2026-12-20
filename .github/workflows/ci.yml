@@ -1,0 +1,65 @@
+name: csc411-ci
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  test:
+    name: lint + functional suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            backend/package-lock.json
+            testing/package-lock.json
+
+      - name: Install backend dependencies
+        working-directory: backend
+        run: npm ci || npm install
+
+      - name: Install test dependencies
+        working-directory: testing
+        run: npm ci || npm install
+
+      # The SUT imports its runtime modules (mongoose, express, ...) from
+      # backend/node_modules; these links make them resolvable from testing/.
+      - name: Link backend runtime modules into the test workspace
+        run: |
+          cd testing
+          for p in mongoose express bcryptjs jsonwebtoken cors qrcode stripe socket.io \
+                   node-cron uuid dotenv multer express-rate-limit nodemailer openai; do
+            [ -e "node_modules/$p" ] || ln -sfn "../../backend/node_modules/$p" "node_modules/$p"
+          done
+
+      - name: Static analysis (API)
+        run: |
+          npm install --no-save --prefix . eslint@9 @eslint/js globals
+          npx eslint backend --format stylish | tee lint-backend.txt
+
+      - name: Functional suite (component, integration, system, acceptance)
+        working-directory: testing
+        run: |
+          NODE_OPTIONS=--experimental-vm-modules npx jest --runInBand \
+            --selectProjects component integration system acceptance \
+            --json --outputFile=results/jest-report.json
+
+      - name: Execution results table
+        working-directory: testing
+        run: node tools-make-results.mjs results/jest-report.json results
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: csc411-evidence
+          path: |
+            testing/results/
+            lint-backend.txt
