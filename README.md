@@ -221,3 +221,17 @@ Developed by **Ziad Nader**.
 
 ## License
 This project is for educational and portfolio purposes. All rights reserved.
+
+---
+
+## CSC411 Software Testing project
+
+The submitted report set for the CSC411 testing project lives in [`CSC411/`](CSC411/README.txt):
+the test plan, test design, execution results, defect register, performance experiment,
+test-first development record, CI evidence and the combined PDF.
+
+Run the functional suite with one command:
+
+```bash
+cd testing && npm install && npm test
+```

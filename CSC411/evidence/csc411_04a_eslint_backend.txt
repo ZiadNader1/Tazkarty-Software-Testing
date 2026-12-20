@@ -1,0 +1,75 @@
+
+/tmp/taz/backend/src/controllers/EventCategoryController.js
+   27:12  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+   40:12  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+   56:12  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+   82:12  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+  100:12  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/adminController.js
+  6:7  error  'generateToken' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/aiConversationController.js
+    9:8   error    'Venue' is defined but never used                                               @typescript-eslint/no-unused-vars
+   10:8   error    'Stadium' is defined but never used                                             @typescript-eslint/no-unused-vars
+   96:31  error    'idx' is defined but never used                                                 @typescript-eslint/no-unused-vars
+  163:44  warning  Found readFile from package "fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
+
+/tmp/taz/backend/src/controllers/bookingController.js
+  227:14  error  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/eventController.js
+  149:37  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+  163:31  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+  176:37  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+  199:33  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+  290:17  warning  Generic Object Injection Sink                     security/detect-object-injection
+  292:82  warning  Generic Object Injection Sink                     security/detect-object-injection
+  293:21  warning  Generic Object Injection Sink                     security/detect-object-injection
+  295:21  warning  Generic Object Injection Sink                     security/detect-object-injection
+  295:36  warning  Generic Object Injection Sink                     security/detect-object-injection
+
+/tmp/taz/backend/src/controllers/recommendationController.js
+  41:9  error  'eventCategory' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/showController.js
+  77:27  warning  Found non-literal argument to RegExp Constructor  security/detect-non-literal-regexp
+
+/tmp/taz/backend/src/controllers/stadiumController.js
+  146:17  warning  Generic Object Injection Sink  security/detect-object-injection
+  147:17  warning  Generic Object Injection Sink  security/detect-object-injection
+  147:34  warning  Generic Object Injection Sink  security/detect-object-injection
+
+/tmp/taz/backend/src/controllers/trainController.js
+   9:8   error    'mongoose' is defined but never used                                            @typescript-eslint/no-unused-vars
+  21:32  warning  Found readFile from package "fs/promises" with non literal argument at index 0  security/detect-non-literal-fs-filename
+  24:18  error    'err' is defined but never used                                                 @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/userController.js
+  219:14  error  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/controllers/venueController.js
+  108:17  warning  Generic Object Injection Sink  security/detect-object-injection
+  109:17  warning  Generic Object Injection Sink  security/detect-object-injection
+  109:32  warning  Generic Object Injection Sink  security/detect-object-injection
+
+/tmp/taz/backend/src/middleware/adminMiddleware.js
+  20:18  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/middleware/authMiddleware.js
+  33:12  error  'error' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/middleware/errorHandler.js
+  27:45  error  'next' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/models/Seat.js
+  8:7  error  Duplicate key 'ref'  no-dupe-keys
+
+/tmp/taz/backend/src/utils/sendEmail.js
+  20:11  error  'info' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/tmp/taz/backend/src/utils/validators.js
+  81:21  warning  Variable Assigned to Object Injection Sink  security/detect-object-injection
+
+✖ 38 problems (19 errors, 19 warnings)
+
