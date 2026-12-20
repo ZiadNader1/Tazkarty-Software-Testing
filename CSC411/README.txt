@@ -29,11 +29,10 @@ Rebuild
   python3 tools/assemble_submission.py          # the combined DOCX and PDF
 
 Repository and CI
-  Submission repository: https://github.com/ZiadNader1/Tazkarty-Software-Testing (private)
+  Submission repository: https://github.com/ZiadNader1/Tazkarty-Software-Testing (public)
   Green run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158
   Controlled-failure run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832
 
 Open items, stated in the documents themselves
   - go/no-go criterion 7 needs a signature (completion report 11.2)
   - the reflection page carries the author's three personal paragraphs unwritten
-  - the repository is private; an instructor link needs it made public or an invitation

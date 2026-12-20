@@ -78,8 +78,8 @@ The rest of this file is the original application README.
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/ZiadNader1/Tazkarty-Smart-Ai-Ticket-reservation-system-.git
-   cd tazkarty
+   git clone https://github.com/ZiadNader1/Tazkarty-Software-Testing.git
+   cd Tazkarty-Software-Testing
    ```
 
 2. **Backend Setup**

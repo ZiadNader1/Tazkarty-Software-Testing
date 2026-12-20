@@ -58,11 +58,11 @@ jobs:
           cd testing
           node tools-build-client-logic.mjs
 
-      - name: Functional suite (component, integration, system, acceptance)
+      - name: Functional suite (component, integration, system, acceptance, bdd)
         working-directory: testing
         run: |
           NODE_OPTIONS=--experimental-vm-modules npx jest --runInBand \
-            --selectProjects component integration system acceptance \
+            --selectProjects component integration system acceptance bdd \
             --json --outputFile=results/jest-report.json
 
       - name: Execution results table
