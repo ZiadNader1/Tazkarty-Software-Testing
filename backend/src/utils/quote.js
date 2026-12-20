@@ -1,1 +1,4 @@
-export function quote(cents, percent) { return Math.round(cents * (100 - percent) / 100) }
+export function quote(cents, percent) {
+  const net = cents * (100 - percent) / 100
+  return Math.round(net)
+}
