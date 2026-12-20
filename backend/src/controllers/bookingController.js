@@ -24,6 +24,14 @@ export const createBooking = async (req, res) => {
     });
   }
 
+  // FR-4.7: a booking holds at most ten seats. The client blocks an eleventh
+  // seat, but the API is the only authority that matters.
+  if (seatIds.length >= 10) {
+    return res.status(400).json({
+      message: "A booking can hold at most 10 seats"
+    });
+  }
+
   // Get show
   const show = await Show.findById(show_id);
   if (!show) {
