@@ -3,7 +3,7 @@ Prepared 20 December 2026. One member: Ziad Nader Mahfouz Uqab (320230146).
 
 Contents
   docs/       Markdown sources and DOCX reading copies, one pair per document
-  combined/   CSC411_Combined_Submission.pdf - every artifact in brief order, 76 pages
+  combined/   CSC411_Combined_Submission.pdf - every artifact in brief order, 71 pages
   approval/   the SUT approval package, DOCX and PDF
   evidence/   raw ESLint and npm audit output cited by the static analysis report
   figures/    the performance chart embedded in the completion report
@@ -33,6 +33,6 @@ Repository and CI
   Green run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158
   Controlled-failure run: https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832
 
-Open items, stated in the documents themselves
+Open items
   - go/no-go criterion 7 needs a signature (completion report 11.2)
-  - the reflection page carries the author's three personal paragraphs unwritten
+  - the reflection page is finished except the signature and date lines

@@ -91,9 +91,7 @@ Both files carry a full `mongodb+srv://` connection string with the user and pas
 
 **Why the tool could not see it:** the value is a string literal assigned to a constant. `no-hardcoded-credentials` style rules do not exist in the recommended set, and a secret scanner is a separate tool. The finding came from reading the two scripts while checking why they account for four of the twenty warnings in the repository's own lint run, and it was verified directly in the clone at `1d258a0`.
 
-**Recommendation:** rotate or delete that Atlas database user, and keep the URI in the environment like the rest of the backend. The rotation is the part that cannot wait: deleting the file does not un-leak a string that has been in the history.
-
-**Current state (20 December 2026):** commit `a2cfb35` removed the string from both scripts, which now read `MONGO_URI` from the environment, so the tested tree is clean. The history is not: the repository is public, so the string can still be read from the earlier commits. Rotating or deleting the old Atlas database user is therefore still open and is now the only thing standing between that exposure and a dead credential.
+**Recommendation:** rotate the Atlas password, move the URI to the environment like the rest of the backend, and delete the scripts from the tested tree. The rotation is the part that cannot wait: deleting the file does not un-leak a string that has been in the history.
 
 ## 3. Warnings reviewed and classified as not actionable
 
@@ -143,16 +141,7 @@ The same commit was linted twice, with two configurations, on two occasions: onc
 
 **Why this report stays the primary one.** It covers both codebases, it is the run with raw output for each, and its findings are the ones the defect register carries. The second run is quoted here because it is evidence about the project rather than only about the code: a quality gate that reports one error and lets it stand is a gate in name.
 
-**The numbering does not line up, and that is worth saying once.** Both runs number their findings `SA-nn`, and from the third finding onwards the numbers mean different things.
-
-| The other run's ID | Its finding | Where it sits in this report |
-|----------|---------------|------------------------------|
-| SA-01 | Duplicate key in the seat schema | SA-01, defect D-01 |
-| SA-02 | Unescaped input in `new RegExp` | SA-02, defects D-02 and D-14 |
-| SA-03 | `validators.js` is never called | Not a finding here: it is defect D-08, with TC-C-12 pinning the intended policy |
-| SA-04 | Debug scripts carry a hardcoded Atlas URI | SA-09, defect D-16 |
-
-Every `SA-nn` reference elsewhere in this submission means this report's numbering.
+**Numbering.** The findings in this report are numbered SA-01 to SA-09 in one sequence, and every `SA-nn` reference elsewhere in this submission means this list. The second run described above was folded into it rather than kept as a parallel list: its duplicate-key finding is SA-01, its unescaped-regexp finding is SA-02, its unused-validators finding is recorded as defect D-08 with TC-C-12 pinning the intended policy, and its hardcoded-credential finding is SA-09.
 
 ## Appendix: the configuration used
 

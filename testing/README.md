@@ -17,7 +17,7 @@ npm install && npm test
 
 ## Reading the coverage numbers next to this file
 
-`coverage-summary-after.json` reports **41.59 % lines and 13.81 % functions for the whole of
+`coverage-summary-after.json` reports **42.68 % lines and 15.68 % functions for the whole of
 `backend/src`**: the five features in scope plus identity are covered, while the 21 mounted route
 groups outside the approved scope (admin back office, analytics, trains, AI assistant, reviews,
 stadiums) are imported by the app but never called by the suite, so they count as uncovered. The

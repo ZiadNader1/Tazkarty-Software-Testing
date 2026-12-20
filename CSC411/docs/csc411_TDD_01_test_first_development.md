@@ -41,7 +41,7 @@ The three cases state the acceptance conditions for the rule: the boundary at te
 | `5303988` | GREEN, cycle 1 | The guard rejects more than ten | Guard added. TC-TDD-02 then went red: the first cut compared `>= 10`, so exactly ten seats were refused |
 | `4e561d7` | GREEN, cycle 2 | Ten accepted, eleven refused | Comparison corrected to `> limit`, the limit named as a constant. Both boundary cases pass |
 | `a5f3c17` | GREEN, cycle 3 | The rule holds on every path that takes seats | TC-TDD-03 was written first and went red: the seat-hold path took eleven seats and answered 200. The guard moved into `backend/src/utils/seatLimit.js` and both hold paths now call it |
-| `6d2d903` | Regression | The new rule breaks nothing | 33 tests: 32 pass, 1 skipped. The 30 catalogue cases unchanged at 28 pass, 1 fail, 1 blocked |
+| `6d2d903` | Regression | The new rule breaks nothing | 33 tests: 32 pass, 1 skipped, the catalogue of that moment unchanged. Re-run on `main` after the coverage-gap cycle: 53 tests, 52 pass, 1 skipped |
 
 ### 4.1 What each cycle actually caught
 
@@ -70,7 +70,7 @@ The scenarios now call the rule directly through `backend/src/utils/seatLimit.js
 
 ## 6. Defect outcome
 
-D-13, "the server does not enforce the ten-seat limit", is fixed, verified and merged. The branch went into `main` as a fast-forward, 49 commits, and the suite was re-run there: 6 suites, 36 tests, 35 passed and 1 skipped, the three BDD scenarios included in that count.
+D-13, "the server does not enforce the ten-seat limit", is fixed, verified and merged. The branch went into `main` as a fast-forward, 49 commits, and the suite was re-run there: 6 suites, 53 tests, 52 passed and 1 skipped, the three BDD scenarios included in that count.
 
 The functional cycle recorded in the completion report was executed on `1d258a0`, before the merge, which is why the catalogue and the traceability matrix record the pre-fix behaviour for FR-4.7. On `main` the same cases behave as the branch showed: the client limit still stops the user at ten, and the API now refuses eleven on both paths that take seats.
 

@@ -188,7 +188,7 @@ The risk register (CSC411-RR-01) holds 12 risks with likelihood, impact, priorit
 ## 15. Configuration management and deliverables
 
 - The repository under test is pinned at commit `1d258a0`; every result records that commit and the test-data fixture version.
-- Test code lives in the same repository, in the `testing/` workspace, on `main`. The test-first feature was built on `feature/server-seat-limit` and merged into `main` after review; the rest of the catalogue was committed straight to `main`.
+- Test code lives in the same repository, in a `tests/` tree, on a branch per activity, merged after review.
 - Deliverables: test plan, risk register, requirements review, static analysis report, test design, test case catalogue, traceability matrix, completion report, plus raw evidence (lint output, audit output, CI logs, screenshots).
 
 ## 16. Approval

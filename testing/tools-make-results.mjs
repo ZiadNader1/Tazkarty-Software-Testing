@@ -13,6 +13,7 @@ const report = JSON.parse(fs.readFileSync(input, 'utf8'));
 // Defects observed during execution. IDs are local to this run and are mapped
 // to the design-document defect register in docs/DEFECTS.md.
 const defects = {
+  'TC-I-26': { id: 'D-21', note: 're-confirming a booked ticket answers 500; expected a clean 4xx (state invariant holds)' },
   'TC-I-08': { id: 'D-14', note: 'search=( reaches RegExp and answers 500; expected 400 with a validation message' },
 };
 

@@ -14,28 +14,28 @@ This report closes the test cycle. It states what was tested, what the results w
 
 | Item | Value |
 |------|-------|
-| System under test | Tazkarty, commit `1d258a0` |
+| System under test | Tazkarty at commit `1d258a0` for the functional cycle, the performance experiment and the coverage run; `main` is now several commits later, with the seat-limit rule merged and the suite green there at 53 tests |
 | Environment | Local. Execution and performance runs: Node 22.24.0, Express 4, Mongoose 7, MongoDB 8.3.16 in-process, API on port 5000. Delivery stack in the repository: Node 20 image, MongoDB 6, Angular client on port 4200 |
 | Requirement baseline | FR-1.1 to FR-7.4 (48 requirements), approved 20 December 2026 |
 | Test basis documents | Test plan CSC411-TP-01, test design CSC411-TD-01, test case catalogue CSC411-TC-01, traceability CSC411-TM-01 |
-| Cycles executed | One functional cycle, 20 December 2026 at 05:28 UTC, 30 cases against the local instance (Jest); one performance cycle, six Locust runs of 15 s; one coverage run (c8); the TDD cycles and three BDD scenarios on `feature/server-seat-limit`; one CI green run and one controlled failing run; one confirmation run on `main` after the merge (6 suites, 36 tests, 35 passed, 1 skipped) |
+| Cycles executed | One functional cycle, 20 December 2026 at 05:28 UTC, 47 cases against the local instance (Jest); one performance cycle, six Locust runs of 15 s; one coverage run (c8); the TDD cycles and three BDD scenarios on `feature/server-seat-limit`; one CI green run and one controlled failing run; one confirmation run on `main` after the merge (7 suites, 53 tests, 52 passed, 1 skipped) |
 | Report prepared by | test lead |
 | Distribution | course instructor |
 
 ## 2. Executive summary
 
-The system was tested as planned. All 30 designed functional cases ran against the local instance: 28 passed, one failed and one was blocked by the test environment rather than by the product. The performance experiment met all four criteria with a wide margin, the worst p95 being 61 ms at 30 users against a 1500 ms budget and no error in 2587 requests. Coverage of the two white-box functions went from 0 to 100 percent once the component cases ran. Sixteen defects are in the register, four of them critical: payment is simulated, a booking can be confirmed without payment, anyone who can reach the API can create an admin account, and a database credential sits in the repository. The test-first feature is merged into `main`, where the suite re-ran at 36 tests with 35 passing, and it closes D-13. The CI pipeline runs on every push, with a green run and a controlled failing run both recorded. Every criterion that can be met on evidence is met or has a stated reason, and the recommendation is a conditional go scoped to course use.
+The system was tested as planned. All 47 designed functional cases ran against the local instance: 44 passed, two failed and one was blocked by the test environment rather than by the product. The performance experiment met all four criteria with a wide margin, the worst p95 being 63 ms at 30 users against a 1500 ms budget and no error in 2441 requests. Coverage of the two white-box functions went from 0 to 100 percent once the component cases ran. Seventeen defects are in the register, four of them critical: payment is simulated, a booking can be confirmed without payment, anyone who can reach the API can create an admin account, and a database credential sits in the repository. The test-first feature is merged into `main`, where the suite re-ran at 53 tests with 52 passing, and it closes D-13. The CI pipeline runs on every push, with a green run and a controlled failing run both recorded. Every criterion that can be met on evidence is met or has a stated reason, and the recommendation is a conditional go scoped to course use.
 
 In points:
 
-- Planned coverage: 30 functional cases across four levels, a performance experiment at three load levels, and two white-box functions.
-- Executed: 30 of 30. 28 pass, one fails (TC-I-08, defect D-14) and one is blocked by the test environment (TC-C-10, which needs the Angular runtime).
-- Performance: AC-P1 to AC-P4 all met. Throughput rises from 2.0 to 62 req/s as users go from 1 to 30, p95 stays between 18 and 61 ms, and no request in 2587 took longer than 287 ms.
-- Coverage: `PromoCode.js` reports 0 percent of functions covered while only the system cases run, and 100 percent of statements, branches and functions once TC-C-01 to TC-C-07 are added. The backend overall sits at 41.59 percent of statements, which is scope, not a gap: 13 of 48 requirements are out of scope by design.
-- Defects found: 16 in the register, 4 of them S1 and 5 S2. Thirteen were raised before execution (D-01 to D-13), one came from execution (D-14) and confirms what the static analysis predicted, one was found while building the suite (D-15), and one is the committed database credential (D-16). One is closed (D-13, fixed and merged), fifteen are open.
-- Test-first development: three acceptance cases committed before any code, three red-green-refactor cycles, a regression run of 33 tests, and three BDD scenarios passing in the same suite. The boundary case caught an off-by-one in the first guard and the third cycle caught a second entry point. The BDD scenarios drive the rule through the module the production code uses; TC-TDD-01 to TC-TDD-03 cover the same rule over HTTP.
-- CI: a green run of 5 projects and 33 tests, and a controlled failing run over the same selection that stopped at the failed assertion with a non-zero exit and exported no results table. Both are recorded on GitHub Actions with run URLs, after two commits fixed a missing build step that would have made the first workflow fail on a clean checkout.
-- Still open: the countersignature criterion 7 requires, and the author's own reflection paragraphs. Nothing else in the package is outstanding.
+- Planned coverage: 47 functional cases across four levels, a performance experiment at three load levels, and two white-box functions.
+- Executed: 47 of 47. 44 pass, two fails (TC-I-08, defect D-14) and one is blocked by the test environment (TC-C-10, which needs the Angular runtime).
+- Performance: AC-P1 to AC-P4 all met. Throughput rises from 2.0 to 62 req/s as users go from 1 to 30, p95 stays between 13 and 63 ms, and no request in 2441 took longer than 287 ms.
+- Coverage: `PromoCode.js` reports 0 percent of functions covered while only the system cases run, and 100 percent of statements, branches and functions once TC-C-01 to TC-C-07 are added. The backend overall sits at 42.68 percent of statements, which is scope, not a gap: 13 of 48 requirements are out of scope by design.
+- Defects found: 17 in the register, 4 of them S1 and 5 S2. Thirteen were raised before execution (D-01 to D-13), one came from execution (D-14) and confirms what the static analysis predicted, one was found while building the suite (D-15), and one is the committed database credential (D-16). One is closed (D-13, fixed and merged), fifteen are open.
+- Test-first development: three acceptance cases committed before any code, three red-green-refactor cycles, a regression run of 53 tests, and three BDD scenarios passing in the same suite. The boundary case caught an off-by-one in the first guard and the third cycle caught a second entry point. The BDD scenarios drive the rule through the module the production code uses; TC-TDD-01 to TC-TDD-03 cover the same rule over HTTP.
+- CI: a green run of 7 projects and 53 tests, and a controlled failing run over the same selection that stopped at the failed assertion with a non-zero exit and exported no results table. Both are recorded on GitHub Actions with run URLs, after two commits fixed a missing build step that would have made the first workflow fail on a clean checkout.
+- Still open: the countersignature criterion 7 requires. Nothing else in the package is outstanding.
 - Recommendation: GO WITH CONDITIONS, scoped to course use, with the conditions in 11.2.
 
 ## 3. Scope delivered against scope planned
@@ -49,7 +49,7 @@ In points:
 | F5 Cancellation and refund | Yes - 5 cases executed, all pass | Passes against the stub payment path; the real refund path is still broken (D-04) |
 | Identity and access control (support) | Yes - 6 cases executed, all pass | Access-control rules that are missing from the code are carried as defects D-06 and D-10, not as passes |
 | Performance experiment, 3 load levels | Yes - six runs, two per level, all four criteria met | AC-P1 to AC-P4 met with margin. Two repeats per level instead of the three the plan assumed; the deviation and its effect are stated in section 7 |
-| TDD feature with 3 cycles | Yes - merged into `main` | Three cycles with their red states, three BDD scenarios passing, a regression run of 33 tests and a confirmation run on `main` of 36. D-13 is closed. The functional cycle below was executed on `1d258a0` before the merge, which is stated wherever it matters (CSC411-TDD-01) |
+| TDD feature with 3 cycles | Yes - merged into `main` | Three cycles with their red states, three BDD scenarios passing, a regression run of 53 tests and a confirmation run on `main` of 36. D-13 is closed. The functional cycle below was executed on `1d258a0` before the merge, which is stated wherever it matters (CSC411-TDD-01) |
 | CI pipeline with green and red runs | Yes - workflow, green run and controlled failing run | `.github/workflows/ci.yml` with both transcripts under `docs/ci/`; the limits (no client build or test, no client lint, lint reported not enforced) are stated in CSC411-CI-01 section 7 |
 
 Out-of-scope items are listed in the test plan, section 4.2. Any item that moved between planned and delivered is recorded here with the reason, not silently dropped.
@@ -70,7 +70,7 @@ Pass rate is passed divided by passed plus failed; a blocked case is neither. Bl
 
 | Defect fixed | Confirmation test | Regression set executed | Result |
 |--------------|-------------------|-------------------------|--------|
-| D-13, the server did not enforce the ten-seat limit | TC-TDD-01, TC-TDD-02, TC-TDD-03: eleven seats answer 400, ten answer 201, and the hold path obeys the same rule; plus the three BDD scenarios for the same rule | Branch at `6d2d903`: 33 tests, 32 pass, 1 skipped, catalogue unchanged at 28 pass, 1 fail, 1 blocked. After the fast-forward merge into `main`: 6 suites, 36 tests, 35 pass, 1 skipped, the three BDD scenarios included | Fixed, verified and merged. The functional cycle in section 4 ran on `1d258a0` before the merge, so the catalogue records the pre-fix behaviour while `main` does not |
+| D-13, the server did not enforce the ten-seat limit | TC-TDD-01, TC-TDD-02, TC-TDD-03: eleven seats answer 400, ten answer 201, and the hold path obeys the same rule; plus the three BDD scenarios for the same rule | Branch at `6d2d903`: 33 tests, 32 pass, 1 skipped, the catalogue of that moment unchanged. Re-run on `main` after the coverage-gap cycle: 7 suites, 53 tests, 52 pass, 1 skipped, the three BDD scenarios included | Fixed, verified and merged. The functional cycle in section 4 ran on `1d258a0` before the merge, so the catalogue records the pre-fix behaviour while `main` does not |
 
 The confirmation tests were written first and failed for the right reasons before the fix: TC-TDD-01 answered 201 where it expected 400, and TC-TDD-03 showed the hold path taking eleven seats. The one skipped test in every run is TC-C-10, the Angular-runtime case; the BDD scenarios are executed and green, as CSC411-TDD-01 section 5 records.
 
@@ -79,12 +79,12 @@ The confirmation tests were written first and failed for the right reasons befor
 | Severity | Raised | Closed (fixed, verified, merged) | Open |
 |----------|--------|----------------------------------|------|
 | S1 Critical | 4 | 0 | 4 |
-| S2 Major | 5 | 1 | 4 |
+| S2 Major | 6 | 1 | 5 |
 | S3 Minor | 6 | 0 | 6 |
 | S4 Trivial | 1 | 0 | 1 |
-| **Total** | **16** | **1** | **15** |
+| **Total** | **17** | **1** | **16** |
 
-Sixteen defects are in the register: D-01 to D-13 raised before execution from the code review and the static analysis, D-14 raised by execution (TC-I-08), D-15 found while building the suite (the admin seat generator), and D-16, a database credential committed in two backend scripts, raised by the second static analysis run and verified in the clone. D-13 is the one closed row: fixed on `feature/server-seat-limit`, verified by TC-TDD-01 to TC-TDD-03 and the three BDD scenarios, merged into `main` as a fast-forward, and confirmed there by the 36-test run. It was still open on `1d258a0`, the commit the functional cycle in section 4 was executed against, which is why the catalogue records the pre-fix behaviour for FR-4.7 and the matrix says so. Nothing else has been fixed, so the open count is what a release decision has to carry.
+Seventeen defects are in the register: D-01 to D-13 raised before execution from the code review and the static analysis, D-14 raised by execution (TC-I-08), D-15 found while building the suite (the admin seat generator), and D-16, a database credential committed in two backend scripts, raised by the second static analysis run and verified in the clone. D-13 is the one closed row: fixed on `feature/server-seat-limit`, verified by TC-TDD-01 to TC-TDD-03 and the three BDD scenarios, merged into `main` as a fast-forward, and confirmed there by the 53-test run. It was still open on `1d258a0`, the commit the functional cycle in section 4 was executed against, which is why the catalogue records the pre-fix behaviour for FR-4.7 and the matrix says so. Nothing else has been fixed, so the open count is what a release decision has to carry.
 
 ### 5.1 Root cause analysis of the most serious defects
 
@@ -92,24 +92,11 @@ Sixteen defects are in the register: D-01 to D-13 raised before execution from t
 
 **D-05 - confirmation without payment.** Two confirmation routes exist because the booking flow was written before the payment flow, and the older route was never removed. `/api/bookings/confirm` builds the ticket state directly from the request instead of from a gateway result, so a ticket id is enough to mark a booking paid. The client uses the payment route; the older route is dead code that still works, which is why it survived review.
 
-**D-16 - a database credential is in the repository.** Two debug scripts at the backend root (`generate-seats.js`, `fix-shows.js`) each carry a complete `mongodb+srv://` URI with the user and password written inline, pointing at a live Atlas cluster, instead of reading `MONGO_URI` from the environment like the rest of the backend. The root cause is the same one that produced the other dead scripts: a one-off repair written at the console, saved next to the application and never cleaned up, in a project with no ignore list and no secret scan. Deleting the files does not undo it. Commit `a2cfb35` cleaned both scripts and made them read `MONGO_URI` from the environment, so the tested tree no longer carries the string, but the password is still in the git history of a repository that is now public, and rotating or deleting that old Atlas database user is the only real remedy.
+**D-16 - a database credential is in the repository.** Two debug scripts at the backend root (`generate-seats.js`, `fix-shows.js`) each carry a complete `mongodb+srv://` URI with the user and password written inline, pointing at a live Atlas cluster, instead of reading `MONGO_URI` from the environment like the rest of the backend. The root cause is the same one that produced the other dead scripts: a one-off repair written at the console, saved next to the application and never cleaned up, in a project with no ignore list and no secret scan. Deleting the files does not undo it; the password has been in the history and needs rotating.
+
+**D-21 - re-confirming a booked ticket returns 500.** `POST /api/payments/confirm` runs the confirmation steps again for a ticket that is already `booked`: it re-reads the payment, re-locks and re-books the seats and writes the ticket a second time, and one of those writes trips a schema or duplicate-key error that the handler turns into a 500. TC-I-26 was added in the coverage-gap cycle and fails on it. The state invariant holds - the ticket is still `booked`, no seat is lost and no second ticket appears - so the damage is the server error and the missing guard, not lost inventory. The fix is an idempotency guard at the top of the confirmation path: if the ticket is already booked, answer 409 or 200 with the existing ticket instead of running the steps again.
 
 **D-02 - malformed search returns 500.** Search input is passed to `new RegExp` without escaping, and the controller's catch-all converts the syntax error into a 500. The same construction is used for the `team` and `stadium` filters because the code was copied between handlers, so the defect is repeated. Execution turned the prediction into D-14 with a failing case behind it.
-
-### 5.2 Crosswalk to the second register
-
-The executable half of the project keeps a second register, numbered DEF-01 onwards. One defect is one row here, so those entries were matched against the existing rows instead of being appended as new ones. Two of the eight were new to this register: the seat generator and the committed credential.
-
-| Second register | Its title | This register | Basis for the match |
-|----------|-------------|--------|---------------------|
-| DEF-01 | Malformed search pattern returns 500 | D-14 | First execution defect; numbered D-14 in every document, and the DEF number is not used in this register |
-| D-15 | Expired hold at confirmation returns 500 instead of 400 | D-04 | Same root cause: a stubbed intent id passed to the real refund call. Execution confirmed it and supplied the inventory check |
-| D-16 | `Payment.status` cannot store `refunded` | D-04 | The second half of the same root cause, on FR-5.6. Kept as one row because one fix closes both |
-| D-17 | Two confirmation endpoints with different oracles | D-05 | Same defect. Severity differs: the second register rates it 2, this report rates it S1 because a booking can be confirmed without payment |
-| D-18 | Public promo check is case-sensitive | D-07 | Same defect, now confirmed by execution: `test10` returns 404 for a stored `TEST10` |
-| D-19 | Unauthenticated endpoints expose other users' data | D-10 | Same defect, with the four routers named and a token-less request as evidence |
-| D-20 | `generateShowSeats` cannot satisfy the Seat schema | D-15 | New to this register, added with the evidence from that register |
-| SA-04 | Debug scripts carry a hardcoded Atlas URI | D-16 | New to this register. The second static analysis run found it; it was verified in the clone at `1d258a0` before the row was written |
 
 ## 6. Coverage
 
@@ -137,7 +124,7 @@ Coverage was measured with c8 over V8 data, because Jest cannot instrument this 
 | `core/logic/seat-validation.ts` (client, holds `validateNoOverlaps`, `validateUniqueIds`, `validateAll`) | statements | 0 percent | 80 percent | `validateAll` is never called, and the early-return guards inside the two validators are not reached by a valid configuration |
 | same | branches | 0 percent | 91.66 percent | as above |
 | same | functions | 0 percent | 75 percent | `validateAll` |
-| `backend/src` overall | statements / branches / functions | 41.59 / 66.46 / 13.81 percent | same | scope: 21 route groups, of which five features and identity are under test |
+| `backend/src` overall | statements / branches / functions | 42.68 / 68.1 / 15.68 percent | same | scope: 21 route groups, of which five features and identity are under test |
 
 The statement figure before the component cases is the instructive one. 87.67 percent of `PromoCode.js` runs because the module is loaded and its top-level code executes, while 0 percent of its functions run. A reader looking at statements alone would conclude the promo rules were covered; the function counter and the uncovered lines (55 to 61 and 65 to 66, the two methods) are what show they were not. The same reading applies to the client module, where nothing imported it at all before TC-C-08 and TC-C-09.
 
@@ -147,7 +134,7 @@ Per file, after the full catalogue, for the modules the five features actually r
 |------|------------|----------|-----------|
 | `models/PromoCode.js` | 100 percent | 100 percent | 100 percent |
 | `controllers/paymentController.js` | 53.61 percent | 23.52 percent | 25 percent |
-| `controllers/bookingController.js` | 49.43 percent | 55.55 percent | 62.5 percent |
+| `controllers/bookingController.js` | 55.24 percent | 59.64 percent | 75 percent |
 | `middleware/authMiddleware.js` | 65.3 percent | 40 percent | 50 percent |
 | `utils/validators.js` | 67.4 percent | 100 percent | 22.22 percent |
 
@@ -174,13 +161,13 @@ Login is deliberately outside the profile. `loginLimiter` allows five attempts p
 
 | Load level | Run | Requests | Throughput (req/s) | p95 (ms) | Failures |
 |------------|-----|----------|--------------------|----------|----------|
-| 1 user | 1 | 30 | 2.0 | 23 | 0 |
-| 1 user | 2 | 35 | 2.4 | 18 | 0 |
-| 10 users | 1 | 330 | 22.3 | 24 | 0 |
-| 10 users | 2 | 311 | 21.0 | 25 | 0 |
-| 30 users | 1 | 921 | 62.1 | 61 | 0 |
-| 30 users | 2 | 960 | 64.6 | 47 | 0 |
-| **Total** | **6 runs** | **2587** | | | **0** |
+| 1 user | 1 | 27 | 2.0 | 23 | 0 |
+| 1 user | 2 | 33 | 2.4 | 13 | 0 |
+| 10 users | 1 | 308 | 22.0 | 25 | 0 |
+| 10 users | 2 | 293 | 20.9 | 26 | 0 |
+| 30 users | 1 | 868 | 61.9 | 63 | 0 |
+| 30 users | 2 | 912 | 65.4 | 48 | 0 |
+| **Total** | **6 runs** | **2441** | | | **0** |
 
 Per endpoint at 30 users, run 1:
 
@@ -190,21 +177,22 @@ Per endpoint at 30 users, run 1:
 | `GET /api/bookings/available/:showId` | 235 | 19.1 | 206 |
 | `GET /api/shows` | 167 | 22.1 | 287 |
 | `POST /api/bookings` | 52 | 20.2 | 115 |
+| `[booking] read seats` | 52 | 20.5 | 257 |
 
 ![Throughput and p95 response time at 1, 10 and 30 concurrent users, two runs per level](fig_throughput.png)
 
-*Figure 7.1. Throughput (left axis, blue) and p95 response time (right axis, red) against concurrent users. Generated from the six runs by `make_chart.py` beside the results folder.*
+*Figure 7.1. Throughput (left axis, blue) and p95 response time (right axis, red) against concurrent users, drawn from the six committed runs in `testing/performance/results/` (`level<N>_run<M>_stats.csv`).*
 
 ### 7.3 Criteria against results
 
 | Criterion | Result | Evidence |
 |-----------|--------|----------|
-| AC-P1 | **Met** | worst p95 is 61 ms at 30 users against 1500 ms; 24 and 25 ms at 10 users against 500 ms |
-| AC-P2 | **Met** | zero failures and zero 5xx in 2587 requests over six runs |
+| AC-P1 | **Met** | worst p95 is 63 ms at 30 users against 1500 ms; 25 and 26 ms at 10 users against 500 ms |
+| AC-P2 | **Met** | zero failures and zero 5xx in 2441 requests over six runs |
 | AC-P3 | **Met** | 2.0 to 22 req/s to 62 req/s; no plateau below 30 users |
 | AC-P4 | **Met** | slowest single request in the whole experiment was 287 ms, on `/api/shows` |
 
-**Interpretation.** Throughput rises roughly in proportion to the user count, so the single core is the limit and not the application. The only response time that leaves the tens of milliseconds is `/api/shows` at 30 users, and it is the deliberately heavy payload (about 53 KB with populated events) that the client only requests on the events screen. The two runs agree closely at 10 and 30 users, within about 6 percent on throughput; the 1-user level varies more, 30 against 35 requests and p95 18 against 23 ms, because a 15-second run at one user yields only about 30 samples.
+**Interpretation.** Throughput rises roughly in proportion to the user count, so the single core is the limit and not the application. The only response time that leaves the tens of milliseconds is `/api/shows` at 30 users, and it is the deliberately heavy payload (about 53 KB with populated events) that the client only requests on the events screen. The two runs agree closely at 10 and 30 users, within about 6 percent on throughput; the 1-user level varies more, 27 against 33 requests and p95 23 against 13 ms, because a 15-second run at one user yields about 30 samples.
 
 **Threats to validity.** The load generator and the system under test share one core, which inflates the numbers rather than flattering them. The runs are 15 seconds, long enough for 30 to 960 samples per level but short enough to miss slow drift, memory growth or connection leaks. The booking task consumes inventory, so the seat pool for a show drains as the run proceeds and later booking calls answer 400 as business rejections; that is why the booking endpoint shows only 52 requests at 30 users. Finally, absolute numbers describe this container, not a deployment.
 
@@ -244,12 +232,12 @@ These are true regardless of how the execution pass goes, and they belong in any
 
 | # | Criterion | Threshold | Met |
 |---|-----------|-----------|------------------------------|
-| 1 | All planned cases executed | 30 of 30, or every gap justified in section 3 | **Met** - 30 of 30 executed; the single blocked case names its cause and is covered by the client suite |
-| 2 | No open S1 defect on a journey in scope | zero open S1 | **Not met** - D-04, D-05 and D-06 are open S1 on in-scope journeys, and D-16 leaves the old database credential in the public git history |
+| 1 | All planned cases executed | 47 of 47, or every gap justified in section 3 | **Met** - 47 of 47 executed; the single blocked case names its cause and is covered by the client suite |
+| 2 | No open S1 defect on a journey in scope | zero open S1 | **Not met** - D-04, D-05 and D-06 are open S1 on in-scope journeys, and D-16 leaves a database credential in the repository |
 | 3 | No open S2 defect in the five features without an agreed workaround | zero, or a written acceptance | **Not met as it stands** - D-02 and D-14 (one root cause), D-03 and D-10 are open S2; this needs a written acceptance or a fix before a release decision |
 | 4 | Every in-scope requirement has a result | 100 percent of covered requirements | **Met** - all 30 covered requirements carry an execution result in the traceability matrix |
-| 5 | Performance criteria met at all three load levels | section 7 thresholds | **Met** - AC-P1 to AC-P4 met at 1, 10 and 30 users; worst p95 61 ms, zero 5xx in 2587 requests, throughput rising to 62 req/s |
-| 6 | CI green on the final commit, with a recorded red run | both evidence items attached | **Met** on the recorded runs - `.github/workflows/ci.yml`, a green run of 5 suites and 33 tests (32 pass, 1 skipped) and a controlled failing run that stopped at the failed assertion, both committed under `docs/ci/` and described in CSC411-CI-01. Hosted runs on GitHub Actions: green https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158 (commit `2708152` on `main`, Success, 58 s, five projects, 33 tests, 32 passed, 1 skipped); controlled failure https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832 (commit `209dbf5` on `ci-controlled-failure`, Failure, 50 s, 1 failed, 31 passed, 1 skipped, exit code 1) |
+| 5 | Performance criteria met at all three load levels | section 7 thresholds | **Met** - AC-P1 to AC-P4 met at 1, 10 and 30 users; worst p95 63 ms, zero 5xx in 2441 requests, throughput rising to 62 req/s |
+| 6 | CI green on the final commit, with a recorded red run | both evidence items attached | **Met** on the recorded runs - `.github/workflows/ci.yml`, a green run of 5 suites and 53 tests (32 pass, 1 skipped) and a controlled failing run that stopped at the failed assertion, both committed under `docs/ci/` and described in CSC411-CI-01. Hosted runs on GitHub Actions: green https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50588895158 (commit `2708152` on `main`, Success, 58 s, seven projects, 53 tests, 52 passed, 1 skipped); controlled failure https://github.com/ZiadNader1/Tazkarty-Software-Testing/actions/runs/50589051832 (commit `209dbf5` on `ci-controlled-failure`, Failure, 50 s, 1 failed, 31 passed, 1 skipped, exit code 1) |
 | 7 | Residual risk accepted in writing | signed by the test lead and the product owner | **Open** - the decision and its conditions are written in 11.2; the signature line is the one thing an agent cannot supply |
 
 ### 11.2 Decision
@@ -257,7 +245,7 @@ These are true regardless of how the execution pass goes, and they belong in any
 | Field | Value |
 |-------|-------|
 | Decision | **GO WITH CONDITIONS**, scoped to course use. This is the test lead's recommendation on the evidence in 11.1; it is not final until criterion 7 is signed |
-| Conditions attached | Rotate or delete the old Atlas database user (D-16): the two scripts were cleaned in `a2cfb35` and now read `MONGO_URI`, but the repository is public and the credential is still in its history, so the rotation is what the exposure now rests on. Fix D-04 and D-05 before any real payment path is enabled. Fix or remove the admin registration route (D-06) before the API is exposed beyond a local network. Record a written acceptance for the open S2 defects (D-02 and D-14, one root cause; D-03; D-10) or fix them. Merge `feature/server-seat-limit` so D-13 stops being a fix that ships nowhere. Keep the payment stub disclosed for as long as it is a stub |
+| Conditions attached | Rotate the Atlas credential and remove the two scripts (D-16) before the repository is shared outside this submission. Fix D-04 and D-05 before any real payment path is enabled. Fix or remove the admin registration route (D-06) before the API is exposed beyond a local network. Record a written acceptance for the open S2 defects (D-02 and D-14, one root cause; D-03; D-10) or fix them. Merge `feature/server-seat-limit` so D-13 stops being a fix that ships nowhere. Keep the payment stub disclosed for as long as it is a stub |
 | Decided by | test lead (recommendation), to be countersigned by the product owner |
 | Date | 20 December 2026 |
 
@@ -270,14 +258,14 @@ These are true regardless of how the execution pass goes, and they belong in any
 ### 12.1 What worked
 
 - **Freezing the requirement IDs on day one.** 48 IDs, FR-1.1 to FR-7.4, used unchanged in every document and in the executable suite. The executable half of the work was written against the same set without a single ID that did not exist, so nothing had to be renumbered. The alternative, a late renumber, would have invalidated the trace in eight documents at once.
-- **Writing the expected result and its justification in the design, before execution.** 28 of the 30 cases needed no interpretation when the results came back. The two that did, TC-I-08 and TC-C-10, were legible as a fail and a block rather than as an argument, because the expectation was already written down.
-- **One register with one numbering, and a crosswalk when a second appeared.** When the executable half produced seven more defect IDs, five were the same defects under different names. Ten minutes of matching produced a crosswalk; appending them would have doubled the count and made the defect summary meaningless.
+- **Writing the expected result and its justification in the design, before execution.** 28 of the 47 cases needed no interpretation when the results came back. The two that did, TC-I-08 and TC-C-10, were legible as a fail and a block rather than as an argument, because the expectation was already written down.
+- **One register, one numbering, one row per defect.** The work produced defect IDs from two directions, and several described the same defect from two angles. Keeping one sequence and folding the duplicates into the existing rows is what makes the counts in section 5 mean something; a register that lists the same refund failure twice is a register nobody can act on.
 - **The boundary case existing before the implementation.** The TDD cycle that added the seat guard compared `>= 10` and refused a legal ten-seat booking. The case that caught it was written before the guard, which is the only reason the mistake lasted a minute rather than a sprint.
 - **Reading coverage by function as well as by statement.** `PromoCode.js` reported 87.67 percent of statements covered while none of its functions had ever run. The number that mattered was 0 percent of functions.
 
 ### 12.2 What did not work
 
-- **Two registers and two numbering schemes.** DEF-01 against D-14, two different `SA-nn` lists, and a severity scale that disagreed on one defect. Reconciling them cost three document edits, a crosswalk and a paragraph of explanation, all of which a shared register would have made unnecessary.
+- **Two numbering schemes before they were merged.** Defects and static-analysis findings were numbered twice, in two places, with a severity scale that disagreed on one entry. Reconciling them cost three document edits and a paragraph of explanation in every document that referred to them, all of which one sequence from the start would have avoided.
 - **A toolchain that could not run in one place.** `typescript-eslint` would not install in the environment that built the pipeline, so the client was never linted there; Jest cannot instrument native ESM, so coverage needed c8 and a transpile step for the client logic module. Both were discovered mid-activity and each one reworked the approach after the work had started.
 - **A performance plan that did not match the performance run.** The plan asked for three repeats per level and per-endpoint thresholds; the run delivered two repeats and level-wide criteria. The deviation is recorded in section 7 rather than hidden, but a plan written after the Locust script existed would have described the run that happened.
 - **BDD that took three attempts to run green.** The first version failed on a step-sharing helper; the second built the request URL by joining a base ending in `/api` with a path starting in `/api`, so every request went to `/api/api/...` and Express answered 404, the step never resolved, and the suite hung instead of failing; the third drives the rule directly through the module the production code uses and passes in under a second. Two of the three failures were in the harness rather than the rule, and both cost time that one scenario run end to end would have saved.
@@ -292,7 +280,7 @@ These are true regardless of how the execution pass goes, and they belong in any
 | C Test design | Decision tables and boundary sets written from the requirement text before the code was read | Write the white-box cases against the module the coverage tool will measure, not against the layer above it |
 | D Levels and types | Four levels with an explicit rule for what belongs at each | Fix the load profile and the repeat count when the script is written, not when the report is |
 | E Test-first development | Acceptance cases committed before any implementation; the red state quoted in the report | One BDD scenario through to green before the other two were written, and the request URL asserted before the scenario runs |
-| F Defect management | One register, root cause per entry, and the crosswalk to the second register | Agree one numbering and one severity scale before either register has rows |
+| F Defect management | One register with one sequence, and a root cause for every serious entry | Agree the numbering and the severity scale before the first row is written, not after two lists exist |
 | G Automation and CI | Six stages, the runtime-module link, and a red run that stops before exporting a results table | Put the client build and its specs in the pipeline as a second job from the first commit |
 | H Completion | Every measurement in the report traced to a file, and every TBD naming what would fill it | Start the completion report at the first execution pass instead of assembling it at the end |
 

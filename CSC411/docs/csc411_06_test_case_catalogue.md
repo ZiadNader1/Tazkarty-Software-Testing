@@ -6,9 +6,9 @@
 **Author:** test analyst
 **Basis:** test design CSC411-TD-01; requirements FR-1.1 to FR-7.4
 
-Thirty cases: 12 component, 9 integration, 6 system and 3 acceptance. Requirement references use the approved IDs without renumbering. All thirty cases were executed on 20 December 2026 at 05:28 UTC against the local instance: 28 pass, one fails (TC-I-08, defect D-14) and one is blocked (TC-C-10, Angular runtime). The **Actual** column records what was observed, not what was expected, and a case with no entry there has not been run.
+Forty-seven cases: 12 component, 26 integration, 6 system and 3 acceptance. Requirement references use the approved IDs without renumbering. All forty-seven cases were executed on 20 December 2026 at 07:07 UTC against the local instance: 44 pass, two fail (TC-I-08, defect D-14, and TC-I-26, defect D-21) and one is blocked (TC-C-10, Angular runtime). The **Actual** column records what was observed, not what was expected, and a case with no entry there has not been run.
 
-Status vocabulary for the execution pass: Pass, Fail, Blocked (a prerequisite cannot be met), Not run. TC-I-08 is encoded in the suite as a known-failing test so the run stays green while the requirement violation is recorded here as a Fail.
+Status vocabulary for the execution pass: Pass, Fail, Blocked (a prerequisite cannot be met), Not run. TC-I-08 is encoded in the suite as a known-failing test so the run stays green while the requirement violation is recorded here as a Fail; TC-I-26 is a plain assertion that fails until D-21 is fixed.
 
 **Environment for every case:** local API at `http://localhost:5000/api`, local client at `http://localhost:4200`, MongoDB 6 with the baseline fixture (seed data, admin account, two registered users `user_a` and `user_b`), build at commit `1d258a0`. Where a case changes stored timestamps, it says so and restores them.
 
@@ -65,6 +65,30 @@ Note on TC-C-11 and TC-C-12: both functions exist in `backend/src/utils/validato
 | TC-A-01 | FR-3.3, FR-4.1, FR-5.3 | Given-When-Then | **Given** an event with at least two adjacent free seats, **when** a visitor registers, selects both seats and pays, **then** the visitor sees a QR ticket in My bookings and the seats are no longer offered to anyone else | All three clauses hold in one uninterrupted session | As expected; 932 ms. | Pass |
 | TC-A-02 | FR-3.4, FR-3.5 | Given-When-Then | **Given** a visitor who selected seats and left the payment page, **when** five minutes pass, **then** the seats are offered again to other visitors and no charge exists for the first visitor | Seats released; no payment record in a paid state for the abandoned booking | As expected; 92 ms. | Pass |
 | TC-A-03 | FR-6.2 | Given-When-Then | **Given** a paid booking for a show more than 24 hours away, **when** the visitor cancels, **then** the booking is refunded and the seats return to sale; **and given** the same visitor tries to cancel a booking inside 24 hours, **then** the system refuses and explains why | Both halves hold; the refusal message names the 24-hour rule | As expected; 692 ms. | Pass |
+
+### 4.1 Coverage-gap cases added after the review (TC-I-10 to TC-I-26)
+
+Seventeen integration cases were added after the review of the first package, to close the gaps it named: the password boundary at 5, 6 and 7 characters through the real registration endpoint, the refund window at 23 h 59 m 59 s, exactly 24 h and 24 h 0 m 1 s, the ticket state transitions including two invalid ones, the promo decision-table rules that had no case, and re-confirmation of an already booked ticket (D-21). They are executed in `testing/integration/coverage-gaps.test.mjs`.
+
+| Case | What it exercises | Actual | Status |
+|---|---|---|---|
+| TC-I-10 | TC-I-10 a password of exactly 5 characters is rejected | Pass |  |
+| TC-I-11 | TC-I-11 a password of exactly 6 characters is accepted | Pass |  |
+| TC-I-12 | TC-I-12 a password of exactly 7 characters is accepted | Pass |  |
+| TC-I-13 | TC-I-13 one second inside the window (23 h 59 m 59 s) is refused | Pass |  |
+| TC-I-14 | TC-I-14 exactly 24 hours ahead: the stored rule accepts it (clock drift aside) | Pass |  |
+| TC-I-15 | TC-I-15 one second outside the window (24 h 0 m 1 s) is refunded | Pass |  |
+| TC-I-16 | TC-I-16 pending -> booked is the payment confirmation | Pass |  |
+| TC-I-17 | TC-I-17 pending -> cancelled releases the seats without a payment | Pass |  |
+| TC-I-18 | TC-I-18 invalid transition booked -> pending: a confirmed booking cannot be re-confirmed | Pass |  |
+| TC-I-19 | TC-I-19 invalid transition refunded -> booked: a refunded ticket cannot be re-booked | Pass |  |
+| TC-I-20 | TC-I-20 R2: an inactive code is refused | Pass |  |
+| TC-I-21 | TC-I-21 R3: a code past its valid_to is refused | Pass |  |
+| TC-I-22 | TC-I-22 R3: a code before its valid_from is refused | Pass |  |
+| TC-I-23 | TC-I-23 R4: a code at its max_uses is refused | Pass |  |
+| TC-I-24 | TC-I-24 R5: a code restricted to other users is refused for this caller | Pass |  |
+| TC-I-25 | TC-I-25 R7: a code with an empty user list applies to anyone | Pass |  |
+| TC-I-26 | TC-I-26 re-confirming a booked ticket answers 4xx, not 500 | Fail | D-21 |
 
 ## 5. Coverage of the catalogue against the design
 

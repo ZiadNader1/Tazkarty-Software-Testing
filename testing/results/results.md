@@ -1,7 +1,7 @@
 # CSC411 execution results
 
-Run date: 2026-12-20T05:30:55.816Z
-Total cases: 30 - Pass 28, Fail 1, Blocked 1, Not run 0
+Run date: 2026-12-20T07:07:43.471Z
+Total cases: 47 - Pass 44, Fail 2, Blocked 1, Not run 0
 
 | TC ID | Requirement level | Test | Actual result | Status | Defect |
 |-------|-------------------|------|---------------|--------|--------|
@@ -29,6 +29,23 @@ Total cases: 30 - Pass 28, Fail 1, Blocked 1, Not run 0
 | TC-I-07 | I | TC-I-07 show starts 24 h - 2 s ahead: cancel is refused with the 24-hour message, nothing changes | as expected | Pass |  |
 | TC-I-08 | I | TC-I-08 GET /api/events?search=( returns 400 instead of a server error | search=( reaches RegExp and answers 500; expected 400 with a validation message | Fail | D-14 |
 | TC-I-09 | I | TC-I-09 user_a reading user_b's booking gets 404 with no booking data | as expected | Pass |  |
+| TC-I-10 | I | TC-I-10 a password of exactly 5 characters is rejected | as expected | Pass |  |
+| TC-I-11 | I | TC-I-11 a password of exactly 6 characters is accepted | as expected | Pass |  |
+| TC-I-12 | I | TC-I-12 a password of exactly 7 characters is accepted | as expected | Pass |  |
+| TC-I-13 | I | TC-I-13 one second inside the window (23 h 59 m 59 s) is refused | as expected | Pass |  |
+| TC-I-14 | I | TC-I-14 exactly 24 hours ahead: the stored rule accepts it (clock drift aside) | as expected | Pass |  |
+| TC-I-15 | I | TC-I-15 one second outside the window (24 h 0 m 1 s) is refunded | as expected | Pass |  |
+| TC-I-16 | I | TC-I-16 pending -> booked is the payment confirmation | as expected | Pass |  |
+| TC-I-17 | I | TC-I-17 pending -> cancelled releases the seats without a payment | as expected | Pass |  |
+| TC-I-18 | I | TC-I-18 invalid transition booked -> pending: a confirmed booking cannot be re-confirmed | as expected | Pass |  |
+| TC-I-19 | I | TC-I-19 invalid transition refunded -> booked: a refunded ticket cannot be re-booked | as expected | Pass |  |
+| TC-I-20 | I | TC-I-20 R2: an inactive code is refused | as expected | Pass |  |
+| TC-I-21 | I | TC-I-21 R3: a code past its valid_to is refused | as expected | Pass |  |
+| TC-I-22 | I | TC-I-22 R3: a code before its valid_from is refused | as expected | Pass |  |
+| TC-I-23 | I | TC-I-23 R4: a code at its max_uses is refused | as expected | Pass |  |
+| TC-I-24 | I | TC-I-24 R5: a code restricted to other users is refused for this caller | as expected | Pass |  |
+| TC-I-25 | I | TC-I-25 R7: a code with an empty user list applies to anyone | as expected | Pass |  |
+| TC-I-26 | I | TC-I-26 re-confirming a booked ticket answers 4xx, not 500 | re-confirming a booked ticket answers 500; expected a clean 4xx (state invariant holds) | Fail | D-21 |
 | TC-S-01 | S | TC-S-01 discovery: search, category and team filters agree with the API | as expected | Pass |  |
 | TC-S-02 | S | TC-S-02 three seats selected: checkout total is three seats and a second client sees them locked | as expected | Pass |  |
 | TC-S-03 | S | TC-S-03 expiring the hold releases the seats for another user | as expected | Pass |  |

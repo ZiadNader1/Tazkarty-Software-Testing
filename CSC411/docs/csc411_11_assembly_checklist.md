@@ -20,15 +20,15 @@ This is the working checklist for putting the submission together. It names ever
 | 4 | Requirements review | `04_Requirements_Review.md` and `.docx` | CSC411-RV-01 | **Ready** |
 | 5 | Static analysis report: tool output saved, genuine findings separated from noise | `05_Static_Analysis_Report.md` and `.docx`; `evidence/04a_eslint_backend.txt`, `04b_eslint_frontend.txt`, `04c_npm_audit.txt` | CSC411-SA-01 | **Ready** |
 | 6 | Test design: EP, BVA, decision table, state model with invalid transitions | `06_Test_Design.md` and `.docx` | CSC411-TD-01 | **Ready** |
-| 7 | Test case catalogue: TC-C, TC-I, TC-S, TC-A IDs with requirement, technique, inputs, expected result | `07_Test_Case_Catalogue.md` and `.docx` | CSC411-TC-01 | **Ready** - all 30 cases carry an Actual and a Status |
-| 8 | Traceability matrix: requirements to tests to defects | `08_Traceability_Matrix.md` and `.docx` | CSC411-TM-01 | **Ready** - results, defect register to D-15 and the crosswalk are in |
+| 7 | Test case catalogue: TC-C, TC-I, TC-S, TC-A IDs with requirement, technique, inputs, expected result | `07_Test_Case_Catalogue.md` and `.docx` | CSC411-TC-01 | **Ready** - all 47 cases carry an Actual and a Status |
+| 8 | Traceability matrix: requirements to tests to defects | `08_Traceability_Matrix.md` and `.docx` | CSC411-TM-01 | **Ready** - results and the defect register D-01 to D-16 plus D-21 are in |
 | 9 | Test-first development: ATDD cases committed first, three red-green-refactor cycles, BDD scenarios | `TDD_01_Test_First_Development.md` and `.docx` | CSC411-TDD-01 | **Ready** - three BDD scenarios passing, branch merged into main |
 | 10 | CI and automation: pipeline stages, single test command, evidence of a passing and a controlled failing run | `CI_01_CI_and_Automation.md` and `.docx`; `.github/workflows/ci.yml`; `docs/ci/green-run.txt`, `docs/ci/red-run.txt` | CSC411-CI-01 | **Ready** - both transcripts are in and the limits are stated |
 | 11 | Completion report with go/no-go and retrospective | `09_Completion_Report.md` and `.docx` | CSC411-CR-01 | **Ready** - every section written; only the signature is outside the document |
 | 12 | Executable test suite | in the repository under `testing/` | - | **In the repository, not in this document set** |
 | 13 | Project README: version, setup, dependencies, single test command, team, layout | `09_repository_readme.md`, to be filed as `README.md` at the repository root | CSC411-RM-01 | **Ready** - the team table names one member and says plainly that the brief asks for two to three |
 | 14 | Individual reflections, one page per student | `10_Reflection_Template.md` and `.docx` | CSC411-RF-01 | **Ready except his own paragraphs** - page 1 is filled from the evidence, page 2 is held blank for a possible second member |
-| 15 | Requirement ID freeze across every artifact | all documents | - | **Ready** - FR-1.1 to FR-7.4 unchanged; defects continue D-01 to D-15 |
+| 15 | Requirement ID freeze across every artifact | all documents | - | **Ready** - FR-1.1 to FR-7.4 unchanged; defects run D-01 to D-16 and D-21 in one sequence |
 
 ### 1.1 Notes, one per row
 
@@ -38,8 +38,8 @@ This is the working checklist for putting the submission together. It names ever
 4. 21 findings across ambiguity, contradiction, missing requirement and untestable.
 5. Nine genuine findings SA-01 to SA-09. Raw tool output is attached unedited and the ESLint configuration is reproduced in the appendix, so the run repeats. Section 6 compares this run with the repository's own lint run and explains why the counts differ.
 6. 17 equivalence partitions, 4 boundary value sets, decision tables R1-R7 and K1-K5, 3 state models, 2 white-box analyses.
-7. 30 cases written, and every row now carries an Actual and a Status: 28 pass, one fail (TC-I-08, D-14) and one blocked (TC-C-10, Angular runtime).
-8. 48 requirements mapped, each with an execution result where a case exists. The defect table holds D-01 to D-15: thirteen from the requirements review and static analysis, D-14 from execution, D-15 from building the suite. Section 3.1 crosswalks the second register's numbering.
+7. 47 cases written, and every row now carries an Actual and a Status: 44 pass, two fail (TC-I-08, D-14) and one blocked (TC-C-10, Angular runtime).
+8. 48 requirements mapped, each with an execution result where a case exists. The defect table holds D-01 to D-16 and D-21 in one sequence: thirteen from the requirements review and static analysis, D-14 from execution, D-15 from building the suite, D-16 from the second static analysis run.
 9. Three acceptance cases committed before any implementation, three cycles, three BDD scenarios passing. The red states are named with their commits; the abandoned HTTP version is recorded with the reason it failed (a doubled /api prefix in the step URL).
 10. Six stages: install the API, install the test workspace, link the runtime modules, lint the API, run the functional suite, upload the evidence. Both runs are recorded; the controlled failing run stops at the failed assertion and exports no results table.
 11. Every section is written: execution, defects, coverage, performance, TDD, CI, the go/no-go decision with its conditions and the retrospective. The signature criterion 7 asks for and the author's reflection paragraphs are the only items left.
@@ -58,7 +58,7 @@ The checklist above follows the artifact list this project was built to. Two row
 ## 3. Pre-submission steps, in order
 
 1. **Freeze the requirement IDs.** Diff the requirement list in document 1 against every other document. Any ID in another document that is not in the approved set is a defect in the submission, not a new requirement. Do not renumber to make them match.
-2. **Execution columns** are filled in the catalogue (Actual, Status) and the matrix (Result), and the execution defects continue from D-14; the second register's numbering is crosswalked in the matrix, section 3.1.
+2. **Execution columns** are filled in the catalogue (Actual, Status) and the matrix (Result), and the execution defects continue from D-14 in the same sequence.
 3. **Finish the completion report**: execution summary, defect summary by severity, coverage against the 48 requirements, performance results, go/no-go decision against the criteria already written, retrospective.
 4. **Reflections**: page 1 is filled from the evidence; the three personal paragraphs are the author's to write. Page 2 stays blank.
 5. **Regenerate every DOCX from its Markdown** with `python3 md2docx.py csc411_0*.md` so the DOCX matches the final text. Never edit a DOCX directly; the next conversion would overwrite it.

@@ -24,10 +24,10 @@ directory, so patterns starting with `../` silently match nothing.
 
 | Metric | Value |
 |---|---|
-| Statements | 41.59 % |
-| Branches | 66.46 % |
-| Functions | 13.81 % |
-| Lines | 41.59 % |
+| Statements | 42.68 % |
+| Branches | 68.1 % |
+| Functions | 15.68 % |
+| Lines | 42.68 % |
 
 Per file, the modules the five features exercise:
 
@@ -35,7 +35,8 @@ Per file, the modules the five features exercise:
 |---|---|---|---|
 | models/PromoCode.js | 100 % | 100 % | 100 % |
 | controllers/paymentController.js | 53.61 % | 23.52 % | 25 % |
-| controllers/bookingController.js | 49.43 % | 55.55 % | 62.5 % |
+| utils/seatLimit.js | 100 % | 100 % | 100 % |
+| controllers/bookingController.js | 55.24 % | 59.64 % | 75 % |
 | middleware/authMiddleware.js | 65.3 % | 40 % | 50 % |
 | utils/validators.js | 67.4 % | 100 % | 22.22 % |
 
@@ -63,3 +64,25 @@ functions.
 
 Raw evidence: `testing/coverage-summary-before.json` and
 `testing/coverage-summary-after.json`.
+
+## Update after the coverage review (17 cases added)
+
+The review added TC-I-10 .. TC-I-26 in `testing/integration/coverage-gaps.test.mjs`: the password
+boundary through registration (5, 6, 7), the refund window just inside, exactly at and just
+outside 24 hours, the ticket state transitions pending->booked, pending->cancelled and two
+invalid ones, and the promo rules R2, R3 (both sides of the window), R4, R5 and R7.
+
+| Metric | Before the review | After the review |
+|---|---|---|
+| Statements (backend/src) | 41.59 % | 42.68 % |
+| Branches | 66.46 % | 68.1 % |
+| Functions | 13.81 % | 15.68 % |
+| bookingController.js statements | 49.43 % | 55.24 % |
+| bookingController.js functions | 62.5 % | 75 % |
+| PromoCode.js | 100 % | 100 % |
+| utils/seatLimit.js | - | 100 % |
+| seat-validation.mjs (client) | 80 % | 80 % |
+
+The client seat-validation module does not move: the new cases are integration cases against the
+API, and TC-C-08/09 remain the only two that reach the client logic. Its 75 % function figure is
+still `validateAll`, which no case calls.

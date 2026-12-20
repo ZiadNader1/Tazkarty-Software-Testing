@@ -5,7 +5,7 @@
 **Date:** 20 December 2026
 **Course:** CSC411 Software Testing
 **System under test:** Tazkarty - Smart AI Ticket Reservation System
-**Submission repository:** `ZiadNader1/Tazkarty-Software-Testing` (private; see the submission note in section 1)
+**Submission repository:** `ZiadNader1/Tazkarty-Software-Testing` (public)
 **Commit under test:** `1d258a0` ("fix: update backend URL to new Render deployment") for the functional cycle; `main` additionally carries the merged seat-limit fix
 
 This README is the entry point for the submitted project. It says what the system is, how to install and run it, the single command that runs the tests, who did what, and where every artifact in the submission lives. The testing documents themselves are listed in section 7 and each carries its own document ID.
@@ -16,7 +16,7 @@ This README is the entry point for the submitted project. It says what the syste
 
 | Item | Value |
 | --- | --- |
-| Submission repository | `ZiadNader1/Tazkarty-Software-Testing` - the SUT at `1d258a0` plus the CSC411 harness, the workflow and this documentation set. **Private**: an instructor link needs the repository made public or an invitation |
+| Submission repository | `ZiadNader1/Tazkarty-Software-Testing` - the SUT at `1d258a0` plus the CSC411 harness, the workflow and this documentation set. **Public**: the code, the workflow and both CI runs are readable without an invitation |
 | Commit under test | `1d258a0` (functional cycle); `main` HEAD includes the merged `feature/server-seat-limit` |
 | Backend | `tazkarty-backend` 2.0.0 (ES modules, Express 4, Mongoose 7) |
 | Frontend | `tazkarty-frontend` 0.0.0, Angular `^21.0.0`, CLI `^21.0.2`, Tailwind CSS |
@@ -29,7 +29,7 @@ Testing was carried out against a local instance built from this commit, because
 
 Two version discrepancies in the repository itself, recorded here so nobody is surprised by them: the root `README.md` badge says Angular 19 while `Frontend/tazkarty-frontend/package.json` pins Angular 21, and the same README says "MongoDB Latest" while `docker-compose.yml` pins `mongo:6`.
 
-**Submission note on access.** The repository holding this submission and its CI is `ZiadNader1/Tazkarty-Software-Testing` and it is private. An instructor who needs to read it has two routes: make the repository public for the grading window, or invite the instructor account as a reader. The two CI runs cited in CSC411-CI-01 and in the completion report are in that repository and are covered by the same access: a private run URL answers 404 to anyone who is not signed in with access, so the run evidence is only as available as the repository is.
+**Submission note on access.** The repository holding this submission and its CI is `ZiadNader1/Tazkarty-Software-Testing` and it is public: the code, the workflow and both CI runs cited in CSC411-CI-01 and in the completion report can be read without an account.
 
 ---
 
@@ -136,7 +136,7 @@ These are the tools the CSC411 work used. They are not all committed to the repo
 cd testing && npm test
 ```
 
-That one command runs the whole CSC411 catalogue: the 30 designed cases (TC-C-01 to TC-A-03) plus the three BDD scenarios for the seat limit, on Jest, against the API started in-process. It needs no running services, no seeded database and no credentials: MongoDB runs in memory (`mongodb-memory-server`) and payment is stubbed. On `main` it reports 6 suites and 36 tests, 35 passed and 1 skipped, and the skip is TC-C-10, which needs the Angular runtime.
+That one command runs the whole CSC411 catalogue: the 47 designed cases (TC-C-01 to TC-A-03 and TC-I-10 to TC-I-26) plus the three BDD scenarios for the seat limit, on Jest, against the API started in-process. It needs no running services, no seeded database and no credentials: MongoDB runs in memory (`mongodb-memory-server`) and payment is stubbed. On `main` it reports 7 suites and 53 tests, 52 passed and 1 skipped, and the skip is TC-C-10, which needs the Angular runtime. From the repository root, `npm test` runs it.
 
 Two other commands exist and are not the single test command:
 

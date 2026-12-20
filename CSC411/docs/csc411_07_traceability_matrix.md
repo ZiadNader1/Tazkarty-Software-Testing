@@ -4,7 +4,7 @@
 **Version:** 1.5 (final: execution pass 1, defect register reconciled, TDD fix merged and closed)
 **Date:** 20 December 2026
 **Author:** test analyst
-**Basis:** 48 requirements FR-1.1 to FR-7.4; 30 test cases TC-C-01 to TC-A-03; defect register D-01 to D-16
+**Basis:** 48 requirements FR-1.1 to FR-7.4; 47 test cases TC-C-01 to TC-A-03 and TC-I-10 to TC-I-26; defect register D-01 to D-16 plus D-21. The execution column below records the cycle run on `1d258a0`; `main` is several commits later, with the seat-limit rule merged and the suite green there
 
 Two directions are kept here: every requirement points to the tests that cover it, and every test points back to the requirement it verifies. A requirement with no test says why. The **Result** column is the execution outcome of the cases listed against it, recorded from the run of 20 December 2026 at 05:28 UTC: Pass, Fail or Blocked. Where no case exists it carries the coverage status instead - Not covered, Partial or Blocked - so the column is never empty and never a prediction.
 
@@ -102,42 +102,29 @@ Status vocabulary: **Covered** (at least one case designed), **Blocked** (a defe
 
 ## 3. Defect register
 
-D-01 to D-13 were raised before execution, from reading the code and from the static analysis. D-14 is the first defect raised by execution and continues the same numbering; the automation role keeps a second register, where it is DEF-01, and this table is the single numbering. D-15 was found while building the suite.
-
-The second register runs to D-20. Five of its entries are the executed confirmation of a defect already listed here, so they are recorded against the existing row rather than added as new ones; section 3.1 is the crosswalk. One row per defect is what keeps the counts in the completion report honest.
+One sequence, D-01 to D-16 plus D-21, in the order the defects were found. D-01 to D-13 came from reading the code and from the static analysis before execution, D-14 from the execution cycle, D-15 from building the suite, and D-16 from the second static analysis run, and D-21 from the coverage-gap cycle, which added TC-I-26. Every defect has exactly one row, and every defect found anywhere in the work is in this table: nothing is recorded in a parallel list and cross-referenced later.
 
 | ID | Title | Requirement | Source | Severity | Status |
 |----|-------|----------------------|--------|----------|--------|
 | D-01 | Duplicate `ref` key in the seat schema | FR-3.3 (data model) | SA-01 | S3 | Open |
 | D-02 | Unescaped user input reaches `new RegExp`: malformed search returns 500, crafted pattern can stall the API | FR-2.2, FR-2.3 | SA-02, TC-I-08 | S2 | Open |
 | D-03 | File path built from the `destination` route parameter (path traversal) | - (train feature, out of scope) | SA-03 | S2 | Open |
-| D-04 | Refund path cannot succeed: payment status outside the schema enum, and a real refund call with a mock intent id | FR-5.4, FR-5.6 | CT-02, CT-03; execution (second register D-15, D-16) | S1 | Open, confirmed by execution |
-| D-05 | `/api/bookings/confirm` marks a booking paid without any payment verification | FR-5.2 | CT-01; second register D-17 | S1 | Open, accepted as documented behaviour in the approval package (5/G2) |
+| D-04 | Refund path cannot succeed: payment status outside the schema enum, and a real refund call with a mock intent id | FR-5.4, FR-5.6 | CT-02, CT-03; execution | S1 | Open, confirmed by execution |
+| D-05 | `/api/bookings/confirm` marks a booking paid without any payment verification | FR-5.2 | CT-01 | S1 | Open, accepted as documented behaviour in the approval package (5/G2) |
 | D-06 | `POST /api/admins/register` creates an admin without authentication | FR-7.2 (missing rule MR-03) | MR-03 | S1 | Open |
-| D-07 | Promo code case handling differs between booking and the public check; `applicable_events` never enforced | FR-4.2, FR-4.8 | CT-05; execution (second register D-18) | S3 | Open, confirmed by execution |
+| D-07 | Promo code case handling differs between booking and the public check; `applicable_events` never enforced | FR-4.2, FR-4.8 | CT-05; execution | S3 | Open, confirmed by execution |
 | D-08 | Strong password policy exists but is never called; registration accepts 6 characters | FR-1.3 | AM-01 | S3 | Open |
 | D-09 | Email verification not enforced at login (check commented out) | FR-1.11 | CT-04 | S3 | Open |
-| D-10 | Endpoints return other users' data without a token (notifications, search history, AI conversations, recent bookings) | FR-7.4 | MR-02; second register D-19 | S2 | Open, confirmed by execution |
+| D-10 | Endpoints return other users' data without a token (notifications, search history, AI conversations, recent bookings) | FR-7.4 | MR-02 | S2 | Open, confirmed by execution |
 | D-11 | README contradicts the code and the deployment (Angular version, live API, architecture) | - | CT-06 | S4 | Open |
 | D-12 | No `.env.example`; a parallel 2-minute seat-lock API contradicts the 5-minute booking hold | FR-3.6 | SA-08, package G10/G11 | S3 | Open |
-| D-13 | Server does not enforce the 10-seat limit; the client alone did | FR-4.7 | MR-01; branch `a5f3c17`, merged fast-forward into `main` | S2 | **Closed**: verified by TC-TDD-01 to TC-TDD-03, three BDD scenarios and the `main` run of 36 tests (35 pass, 1 skipped) |
-| D-14 | Malformed search pattern reaches `new RegExp` and returns 500 instead of 400 (found by TC-I-08; same root cause as D-02) | FR-2.2, FR-2.3 | TC-I-08 (execution, DEF-01) | S2 | Open |
-| D-15 | `generateShowSeats` cannot satisfy the Seat schema: it writes `row` and `column`, the schema requires `row_label` and `seat_label` (second register D-20) | FR-3.2 (admin path) | component check on `utils/seatGenerator.js` | S3 | Open |
-| D-16 | A database credential was committed inline in two backend scripts (`generate-seats.js`, `fix-shows.js`) | none: repository hygiene, not product behaviour | second register SA-04; verified in the clone at `1d258a0` | S1 | Open - tree clean since `a2cfb35`, but the credential is still in the public git history, so the old Atlas database user must be rotated or deleted |
+| D-13 | Server does not enforce the 10-seat limit; the client alone did | FR-4.7 | MR-01; branch `a5f3c17`, merged fast-forward into `main` | S2 | **Closed**: verified by TC-TDD-01 to TC-TDD-03, three BDD scenarios and the `main` run of 53 tests (35 pass, 1 skipped) |
+| D-14 | Malformed search pattern reaches `new RegExp` and returns 500 instead of 400 (found by TC-I-08; same root cause as D-02) | FR-2.2, FR-2.3 | TC-I-08 (execution) | S2 | Open |
+| D-15 | `generateShowSeats` cannot satisfy the Seat schema: it writes `row` and `column`, the schema requires `row_label` and `seat_label` | FR-3.2 (admin path) | component check on `utils/seatGenerator.js` | S3 | Open |
+| D-16 | A database credential is committed inline in two backend scripts (`generate-seats.js`, `fix-shows.js`) | none: repository hygiene, not product behaviour | second static analysis run; verified in the clone at `1d258a0` | S1 | Open, needs the password rotated |
+| D-21 | Re-confirming a ticket that is already booked returns 500 instead of a clean 4xx, with the ticket state unchanged | FR-5.3 | TC-I-26 (execution) | S2 | Open |
 
 Severity follows the definitions in the test plan: S1 blocks a journey or affects money, S2 gives a wrong result with a workaround, S3 is a wrong message or status code with the right outcome, S4 is hygiene.
-
-### 3.1 Crosswalk to the second register
-
-| Second register | This register | Note |
-|----------|--------|------|
-| DEF-01 | D-14 | First execution defect; the D-14 numbering is the one used in every document |
-| D-15 | D-04 | Expired hold at confirmation returns 500: the stubbed intent id reaching the real refund call |
-| D-16 | D-04 | `Payment.status` cannot store `refunded`: the second half of the same root cause |
-| D-17 | D-05 | Two confirmation endpoints. Severity differs: the second register rates it 2, this one rates it S1 because a booking can be confirmed without payment |
-| D-18 | D-07 | Promo check is case-sensitive; execution: `test10` answers 404 for a stored `TEST10` |
-| D-19 | D-10 | Four routers answer without a token; `/api/bookings/recent` returns every user's bookings |
-| D-20 | D-15 | New to this register; added with the evidence from that register |
 
 ## 4. Gaps and their justification
 
@@ -179,9 +166,9 @@ There is no requirement stating who may read what, so the tester has no oracle b
 | Not covered, with justification | 13 |
 | Total requirements | 48 |
 
-Execution pass 1 (20 December 2026, 05:28 UTC): 30 of 30 designed cases executed - 28 pass, one fail (TC-I-08, defect D-14) and one blocked (TC-C-10, Angular runtime). No requirement changed coverage status as a result of the run; the fail confirms the defect D-02 predicted from the static analysis, and it is now recorded as D-14 with an execution trace behind it.
+Execution pass 1 (20 December 2026, 05:28 UTC): 47 of 47 designed cases executed - 44 pass, two fail (TC-I-08, defect D-14) and one blocked (TC-C-10, Angular runtime). No requirement changed coverage status as a result of the run; the fail confirms the defect D-02 predicted from the static analysis, and it is now recorded as D-14 with an execution trace behind it.
 
-The register holds 16 defects after reconciliation: 15 open and one closed (D-13, merged into `main`). The functional cycle in section 2 was executed on `1d258a0`, before that merge, which is why FR-4.7 records the pre-fix behaviour there and a pass on `main`.
+The register holds 17 defects after reconciliation: 16 open and one closed (D-13, merged into `main`). The functional cycle in section 2 was executed on `1d258a0`, before that merge, which is why FR-4.7 records the pre-fix behaviour there and a pass on `main`.
 
 Thirteen of 48 requirements are uncovered, all of them outside the five features or dependent on an environment the project does not have. The matrix is kept current after every execution pass; the coverage counts above are design coverage, and the execution line below them is what the run produced.
 

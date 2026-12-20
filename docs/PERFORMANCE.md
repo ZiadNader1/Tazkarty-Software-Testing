@@ -28,30 +28,38 @@ would measure the rate limiter, not the system. A token is passed in through
 
 | Level | Run | Requests | Throughput (req/s) | p95 (ms) | Failures |
 |---|---|---|---|---|---|
-| 1 user | 1 | 30 | 2.0 | 23 | 0 |
-| 1 user | 2 | 35 | 2.4 | 18 | 0 |
-| 10 users | 1 | 330 | 22.3 | 24 | 0 |
-| 10 users | 2 | 311 | 21.0 | 25 | 0 |
-| 30 users | 1 | 921 | 62.1 | 61 | 0 |
-| 30 users | 2 | 960 | 64.6 | 47 | 0 |
+| 1 user | 1 | 27 | 2.0 | 23 | 0 |
+| 1 user | 2 | 33 | 2.4 | 13 | 0 |
+| 10 users | 1 | 308 | 22.0 | 25 | 0 |
+| 10 users | 2 | 293 | 20.9 | 26 | 0 |
+| 30 users | 1 | 868 | 61.9 | 63 | 0 |
+| 30 users | 2 | 912 | 65.4 | 48 | 0 |
+| **Total** | **6 runs** | **2441** | | | **0** |
+
+These are the aggregated rows of the six `level<N>_run<M>_stats.csv` files, read from the
+committed CSVs rather than from an earlier summary. An earlier version of this table carried
+different aggregates (30, 35, 330, 311, 921, 960 requests and 2587 in total); the per-endpoint
+figures below were correct in both versions, so only the aggregate rows changed.
 
 Per endpoint at 30 users (run 1): `/api/events` 362 requests, mean 17.6 ms, max 264 ms;
 `/api/bookings/available/:showId` 235 requests, mean 19.1 ms, max 206 ms; `/api/shows`
 167 requests, mean 22.1 ms, max 287 ms; `POST /api/bookings` 52 requests, mean 20.2 ms,
-max 115 ms.
+max 115 ms; the booking task's seat read 52 requests, mean 20.5 ms, max 257 ms. The five
+rows sum to the 868 requests of that run.
 
 ## Interpretation
 
-- AC-P1 met at every level with a wide margin: the worst p95 is 61 ms against a 1500 ms
-  budget at 30 users, and 24 ms against 500 ms at 10 users.
-- AC-P2 met: zero failures and zero 5xx across 2587 requests in six runs.
+- AC-P1 met at every level with a wide margin: the worst p95 is 63 ms against a 1500 ms
+  budget at 30 users, and 25 and 26 ms against 500 ms at 10 users.
+- AC-P2 met: zero failures and zero 5xx across 2441 requests in six runs.
 - AC-P3 met: throughput rises roughly linearly from 2.0 to 22 req/s to 62 req/s. The
   single core is the limit, not the application.
 - AC-P4 met: the slowest single request in the whole experiment was 287 ms (`/api/shows`,
   which returns the whole catalog with populated events).
 
-Reading the spread: the two runs at each level agree within about 15 %, which is the noise
-this machine produces. The 30-user level is the only one where the max response time leaves
+Reading the spread: the two runs at each level agree within about 6 % on throughput at 10 and
+30 users; the 1-user level varies more (27 against 33 requests, p95 23 against 13 ms) because a
+15-second run at one user yields only about 30 samples. The 30-user level is the only one where the max response time leaves
 the tens of milliseconds (287 ms), and it belongs to `/api/shows`, a deliberately heavy
 payload (53 KB average) that the client only calls on the events screen.
 
