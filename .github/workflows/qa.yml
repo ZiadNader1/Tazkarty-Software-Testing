@@ -23,7 +23,19 @@ jobs:
           CONTROLLED_FAILURE: ${{ inputs.controlled_failure && '1' || '0' }}
         run: |
           set -o pipefail
+          rm -rf qa/evidence
+          mkdir -p qa/evidence
           bash qa/ci.sh 2>&1 | tee qa/evidence/ci.txt
+      - name: Run local catalog experiment on the first push
+        if: github.event_name == 'push' && !hashFiles('qa/Hosted.md')
+        run: |
+          python -m venv "$RUNNER_TEMP/load"
+          source "$RUNNER_TEMP/load/bin/activate"
+          python -m pip install locust==2.48.0
+          rm -rf qa/performance/raw
+          bash qa/performance/run.sh
+          python qa/performance/report.py >> "$GITHUB_STEP_SUMMARY"
+          cp -r qa/performance/raw qa/evidence/performance
       - uses: actions/upload-artifact@v4
         if: always()
         with:
