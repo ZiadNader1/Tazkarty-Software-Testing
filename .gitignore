@@ -30,3 +30,9 @@ coverage/
 # Temporary files
 *.tmp
 *.temp
+
+# testing workspace
+testing/node_modules/
+testing/coverage/
+testing/.tsbuild/
+testing/results/*.log

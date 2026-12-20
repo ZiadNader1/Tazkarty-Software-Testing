@@ -1,0 +1,28 @@
+{
+  "name": "tazkarty-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CSC411 test suite for the Tazkarty SUT (Jest + Supertest + mongodb-memory-server)",
+  "scripts": {
+    "test": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test:component": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --selectProjects component",
+    "test:integration": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --selectProjects integration",
+    "test:system": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --selectProjects system",
+    "test:acceptance": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --selectProjects acceptance",
+    "test:bdd": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --selectProjects bdd",
+    "coverage": "cross-env NODE_OPTIONS=--experimental-vm-modules jest --runInBand --coverage",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "c8": "^12.0.0",
+    "cross-env": "^7.0.3",
+    "eslint": "^9.39.0",
+    "globals": "^15.15.0",
+    "jest": "^29.7.0",
+    "jest-cucumber": "^4.5.0",
+    "mongodb-memory-server": "^10.2.3",
+    "supertest": "^7.1.1"
+  }
+}
