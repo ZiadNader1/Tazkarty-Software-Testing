@@ -1,57 +1,34 @@
-✔ C01 valid promo (6.844293ms)
-✔ C02 unrestricted user (0.538214ms)
-✔ C3 {"is_active":false} (0.27786ms)
-✔ C4 {"valid_from":"2026-12-20T04:57:25.452Z"} (0.231622ms)
-✔ C5 {"valid_to":"1970-01-01T00:00:00.000Z"} (0.188078ms)
-✔ C6 {"used_count":100} (0.225743ms)
-✔ C7 {"valid_from":null} (0.246924ms)
-✔ C8 {"valid_to":null} (0.23732ms)
-✔ C-allow-1 (1.494416ms)
-✔ C-allow-2 (0.355364ms)
-✔ R0 (3.118394ms)
-✔ R1 (0.374633ms)
-✔ R2 (0.177381ms)
-✔ R4 (0.204853ms)
-✔ R5 (0.164042ms)
-✔ R6 (0.213876ms)
-✖ R2.5 (1.475808ms)
-✔ P0 (0.43999ms)
-✔ P1 (0.257841ms)
-✔ P2 (0.222719ms)
-✔ P99 (0.131685ms)
-✔ P100 (0.212894ms)
-✔ P101 (0.153166ms)
+✔ C01 valid promo (5.602213ms)
+✔ C02 unrestricted user (0.485196ms)
+✔ C3 {"is_active":false} (0.234846ms)
+✔ C4 {"valid_from":"2026-12-20T05:00:16.497Z"} (0.197271ms)
+✔ C5 {"valid_to":"1970-01-01T00:00:00.000Z"} (0.134388ms)
+✔ C6 {"used_count":100} (0.18254ms)
+✔ C7 {"valid_from":null} (0.22974ms)
+✔ C8 {"valid_to":null} (0.251551ms)
+✔ C-allow-1 (0.941931ms)
+✔ C-allow-2 (0.302577ms)
+✔ R0 (2.016678ms)
+✔ R1 (0.219273ms)
+✔ R2 (0.182099ms)
+✔ R4 (0.177663ms)
+✔ R5 (0.173597ms)
+✔ R6 (0.211363ms)
+✔ R2.5 (0.180076ms)
+✔ P0 (0.290609ms)
+✔ P1 (0.287124ms)
+✔ P2 (0.186255ms)
+✔ P99 (0.188198ms)
+✔ P100 (0.199855ms)
+✔ P101 (0.231181ms)
 ℹ tests 23
 ℹ suites 0
-ℹ pass 22
-ℹ fail 1
+ℹ pass 23
+ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 301.115077
-
-✖ failing tests:
-
-test at qa/component.mjs:14:28
-✖ R2.5 (1.475808ms)
-  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-  
-  true !== false
-  
-      at TestContext.<anonymous> (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/component.mjs:16:14)
-      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
-      at Test.run (node:internal/test_runner/test:1432:25)
-      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
-      at Test.postRun (node:internal/test_runner/test:1572:19)
-      at Test.run (node:internal/test_runner/test:1497:12)
-      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
-    generatedMessage: true,
-    code: 'ERR_ASSERTION',
-    actual: true,
-    expected: false,
-    operator: 'strictEqual',
-    diff: 'simple'
-  }
+ℹ duration_ms 319.130529
 --------------|---------|----------|---------|---------|-------------------
 File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------|---------|----------|---------|---------|-------------------

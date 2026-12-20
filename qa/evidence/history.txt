@@ -1,0 +1,14 @@
+9bbae57 Record scope, proposed rules, black-box cases and performance gates
+009f795 Import upstream API and design references with isolated local harness
+99c2711 1-red Specify percentage quote
+4ecba79 1-green Apply percentage
+a993f52 1-refactor Name units
+c90ad7a 2-red Specify half-cent rounding
+f3a8fd0 2-green Round net cents
+9ccac54 2-refactor Separate net calculation from rounding
+edb1153 3-red Specify input limits
+c59b0f0 3-green Validate quote inputs
+1be1b60 3-refactor Separate money and percentage constraints
+1e4d223 Record original failing cases, static review and six local workloads
+bfdaef1 Fix availability, review validation and eligibility, integrate quotes and exercise booking states
+99940d9 Include Angular development client and its bundled public assets

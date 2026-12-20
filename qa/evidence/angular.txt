@@ -1,0 +1,63 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> tazkarty-frontend@0.0.0 start
+> ng serve
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names                |  Raw size
+chunk-7MXDSQQW.js   | -                    | 129.34 kB | 
+styles.css          | styles               | 127.66 kB | 
+main.js             | main                 |  87.65 kB | 
+chunk-WVLY3VPE.js   | -                    |  10.82 kB | 
+chunk-KNIMJPTH.js   | -                    |   9.04 kB | 
+chunk-MBGYPSPZ.js   | -                    |   3.04 kB | 
+chunk-CZJLB7T5.js   | -                    |   1.08 kB | 
+chunk-OVP3RSD6.js   | -                    | 543 bytes | 
+
+                    | Initial total        | 369.17 kB
+
+Lazy chunk files    | Names                |  Raw size
+chunk-EOOIEIKQ.js   | seat-editor          | 119.26 kB | 
+chunk-OL7J3NVP.js   | venue-management     | 114.53 kB | 
+chunk-NDCBN2W4.js   | event-list           | 101.02 kB | 
+chunk-5FHHHFD5.js   | event-management     |  87.67 kB | 
+chunk-K63DJI7W.js   | seat-selection       |  86.30 kB | 
+chunk-JH3XHEXL.js   | event-detail         |  86.22 kB | 
+chunk-FII37T5M.js   | dashboard            |  85.99 kB | 
+chunk-SNII25GM.js   | stadium-management   |  83.86 kB | 
+chunk-XS4UW7WM.js   | booking-confirmation |  79.06 kB | 
+chunk-6RJRO7CF.js   | my-bookings          |  72.95 kB | 
+chunk-B5OLOOKB.js   | user-management      |  60.32 kB | 
+chunk-JZYQOU7Z.js   | show-management      |  54.41 kB | 
+chunk-LWJKZIKF.js   | home                 |  51.60 kB | 
+chunk-4EQZ4CYF.js   | profile-settings     |  51.40 kB | 
+chunk-NFLWYBWB.js   | payment-checkout     |  50.60 kB | 
+...and 22 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [4.904 seconds] - 2026-12-20T04:59:10.402Z
+
+▲ [WARNING] NG8107: The left side of this optional chain operation does not include 'null' or 'undefined' in its type, therefore the '?.' operator can be replaced with the '.' operator. [plugin angular-compiler]
+
+    src/app/features/admin/components/dashboard/dashboard.html:224:42:
+      224 │                       {{ booking.user_id?.name || 'Unknown User' }}
+          ╵                                           ~~~~
+
+  Warning occurs in the template of component DashboardComponent.
+
+    src/app/features/admin/components/dashboard/dashboard.ts:34:15:
+      34 │   templateUrl: './dashboard.html',
+         ╵                ~~~~~~~~~~~~~~~~~~
+
+
+▲ [WARNING] NG8113: QRCodeComponent is not used within the template of SeatSelection [plugin angular-compiler]
+
+    src/app/features/booking/components/seat-selection/seat-selection.ts:18:49:
+      18 │ ... RouterModule, SeatMap, QRCodeComponent, BookingStepperComponent],
+         ╵                            ~~~~~~~~~~~~~~~
+
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+6:59:10 AM [vite] (client) Re-optimizing dependencies because vite config has changed
+  ➜  Local:   http://localhost:4200/

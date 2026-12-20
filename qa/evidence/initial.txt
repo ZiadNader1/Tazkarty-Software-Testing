@@ -1,5 +1,5 @@
-✔ C01 valid promo (5.741115ms)
-✔ C02 unrestricted user (0.445578ms)
+✔ C01 valid promo (4.708212ms)
+✔ C02 unrestricted user (0.417687ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 2
@@ -7,7 +7,7 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 348.604647
+ℹ duration_ms 284.560207
 --------------|---------|----------|---------|---------|-------------------
 File          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 --------------|---------|----------|---------|---------|-------------------

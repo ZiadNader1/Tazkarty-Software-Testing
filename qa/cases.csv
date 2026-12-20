@@ -1,0 +1,56 @@
+ID,Level,Requirement,Technique,Inputs,Expected,Observed (assertions),Status,Issue,Evidence
+C01,Component,FR05,Branch,"active, dated, below quota",True,Matched: True,PASS,,qa/evidence/regression.txt#L1
+C02,Component,FR05,Branch,unrestricted list,True,Matched: True,PASS,,qa/evidence/regression.txt#L2
+C3,Component,FR05,Branch,inactive,False,Matched: False,PASS,,qa/evidence/regression.txt#L3
+C4,Component,FR05,Branch,future,False,Matched: False,PASS,,qa/evidence/regression.txt#L4
+C5,Component,FR05,Branch,expired,False,Matched: False,PASS,,qa/evidence/regression.txt#L5
+C6,Component,FR05,Branch,100 of 100 used,False,Matched: False,PASS,,qa/evidence/regression.txt#L6
+C7,Component,FR05,Branch,null start,True,Matched: True,PASS,,qa/evidence/regression.txt#L7
+C8,Component,FR05,Branch,null end (isolated method),True,Matched: True,PASS,,qa/evidence/regression.txt#L8
+C-allow-1,Component,FR05,Branch,listed,True,Matched: True,PASS,,qa/evidence/regression.txt#L9
+C-allow-2,Component,FR05,Branch,unlisted,False,Matched: False,PASS,,qa/evidence/regression.txt#L10
+R0,Component,FR06,EP/BVA,0,Reject,Matched: Reject,PASS,,qa/evidence/regression.txt#L11
+R1,Component,FR06,EP/BVA,1,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L12
+R2,Component,FR06,EP/BVA,2,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L13
+R4,Component,FR06,EP/BVA,4,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L14
+R5,Component,FR06,EP/BVA,5,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L15
+R6,Component,FR06,EP/BVA,6,Reject,Matched: Reject,PASS,,qa/evidence/regression.txt#L16
+R2.5,Component,FR06,EP/BVA,2.5,Reject,Matched: Reject,PASS,RULE1,qa/evidence/regression.txt#L17
+P0,Component,FR07,EP/BVA,0,Reject,Matched: Reject,PASS,,qa/evidence/regression.txt#L18
+P1,Component,FR07,EP/BVA,1,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L19
+P2,Component,FR07,EP/BVA,2,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L20
+P99,Component,FR07,EP/BVA,99,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L21
+P100,Component,FR07,EP/BVA,100,Accept,Matched: Accept,PASS,,qa/evidence/regression.txt#L22
+P101,Component,FR07,EP/BVA,101,Reject,Matched: Reject,PASS,,qa/evidence/regression.txt#L23
+D000,Integration,FR05,Decision,Active/in date/below quota 000,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L57
+D001,Integration,FR05,Decision,Active/in date/below quota 001,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L59
+D010,Integration,FR05,Decision,Active/in date/below quota 010,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L61
+D011,Integration,FR05,Decision,Active/in date/below quota 011,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L63
+D100,Integration,FR05,Decision,Active/in date/below quota 100,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L65
+D101,Integration,FR05,Decision,Active/in date/below quota 101,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L67
+D110,Integration,FR05,Decision,Active/in date/below quota 110,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L69
+D111,Integration,FR05,Decision,Active/in date/below quota 111,20% discount,Matched: 20% discount,PASS,,qa/evidence/regression.txt#L71
+I1,Integration,FR03,State,Hold A1 as A,200 and owner A stored,Matched: 200 and owner A stored,PASS,,qa/evidence/regression.txt#L37
+I2,Integration,FR02,State,List after hold,No seats,Matched: No seats,PASS,BUG1,qa/evidence/regression.txt#L40
+I3,Integration,FR04,State,Expired hold on A1,A1 returned and holder cleared,Matched: A1 returned and holder cleared,PASS,,qa/evidence/regression.txt#L42
+I4,Integration,FR02 FR04,State,Booked A1,Hidden and hold rejected,Matched: Hidden and hold rejected,PASS,,qa/evidence/regression.txt#L45
+I5,Integration,FR06 FR08,Scenario,Create with 6,4xx and no review,Matched: 4xx and no review,PASS,BUG2,qa/evidence/regression.txt#L47
+I6,Integration,FR06 FR08,Scenario,Change 3 to 6,4xx and 3 retained,Matched: 4xx and 3 retained,PASS,BUG3,qa/evidence/regression.txt#L50
+I7,Integration,FR05,Scenario,"List A only, apply as A then B",200 then 4xx,Matched: 200 then 4xx,PASS,BUG4,qa/evidence/regression.txt#L53
+I8,Integration,FR05,Scenario,Future start,4xx,Matched: 4xx,PASS,,qa/evidence/regression.txt#L55
+S1,System,FR01,Scenario,Known and missing IDs,QA Concert then 404,Matched: QA Concert then 404,PASS,,qa/evidence/regression.txt#L93
+S2,System,FR03,Scenario,Guest hold,401 and A1 available,Matched: 401 and A1 available,PASS,,qa/evidence/regression.txt#L96
+S3,System,FR03 FR04,State,"A holds, B tries, A releases",B rejected then A1 available,Matched: B rejected then A1 available,PASS,,qa/evidence/regression.txt#L101
+S4,System,FR08,State,Create 1 edit 5 read delete read,"201, 200, 5, 200, 404","Matched: 201, 200, 5, 200, 404",PASS,,qa/evidence/regression.txt#L107
+S5,System,FR05,Scenario,UNKNOWN,404,Matched: 404,PASS,,qa/evidence/regression.txt#L109
+S6,System,FR04 FR05 FR10,State,"100 with SAVE, simulated confirmation, refund at 48h","80 pending, booked hidden, refunded available","Matched: 80 pending, booked hidden, refunded available",PASS,,qa/evidence/regression.txt#L86
+S7,System,FR10,State,Cancel pending,"Cancelled, seat free","Matched: Cancelled, seat free",PASS,,qa/evidence/regression.txt#L90
+A1,Acceptance,FR01 FR03,Given/When/Then,Find concert and hold A1,Future deadline,Matched: Future deadline,PASS,,qa/evidence/regression.txt#L128
+A2,Acceptance,FR04,Given/When/Then,Release then B holds,A1 available then 200,Matched: A1 available then 200,PASS,,qa/evidence/regression.txt#L133
+A3,Acceptance,FR05,Given/When/Then,SAVE then expired SAVE,20% then 4xx,Matched: 20% then 4xx,PASS,,qa/evidence/regression.txt#L136
+A4,Acceptance,FR09,Given/When/Then,10000 at 20%,8000 cents,Matched: 8000 cents,PASS,,qa/evidence/regression.txt#L120
+A5,Acceptance,FR09,Given/When/Then,101 at 50%,51 cents,Matched: 51 cents,PASS,,qa/evidence/regression.txt#L122
+A6,Acceptance,FR09,Given/When/Then,Negative cents,400,Matched: 400,PASS,,qa/evidence/regression.txt#L124
+BDD1,Component,FR09,Given/When/Then,10000 at 20%,8000 cents,Matched: 8000 cents,PASS,,qa/evidence/regression.txt#L24
+BDD2,Component,FR09,Given/When/Then,101 at 50%,51 cents,Matched: 51 cents,PASS,,qa/evidence/regression.txt#L25
+BDD3,Component,FR09,Given/When/Then,"Negative or fractional cents, rates 0 and 101",RangeError,Matched: RangeError,PASS,,qa/evidence/regression.txt#L26

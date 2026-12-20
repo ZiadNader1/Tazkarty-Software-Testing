@@ -1,0 +1,144 @@
+✔ C01 valid promo (4.387659ms)
+✔ C02 unrestricted user (0.538335ms)
+✔ C3 {"is_active":false} (0.334294ms)
+✔ C4 {"valid_from":"2026-12-20T04:59:14.049Z"} (0.210531ms)
+✔ C5 {"valid_to":"1970-01-01T00:00:00.000Z"} (0.226935ms)
+✔ C6 {"used_count":100} (0.258733ms)
+✔ C7 {"valid_from":null} (0.218633ms)
+✔ C8 {"valid_to":null} (0.192004ms)
+✔ C-allow-1 (0.905227ms)
+✔ C-allow-2 (0.383216ms)
+✔ R0 (1.526884ms)
+✔ R1 (0.23706ms)
+✔ R2 (0.188108ms)
+✔ R4 (0.171142ms)
+✔ R5 (0.165164ms)
+✔ R6 (0.231912ms)
+✔ R2.5 (0.177512ms)
+✔ P0 (0.23667ms)
+✔ P1 (0.1358ms)
+✔ P2 (0.201157ms)
+✔ P99 (0.33213ms)
+✔ P100 (0.126567ms)
+✔ P101 (0.1831ms)
+✔ BDD1 Given 10000 cents When 20% off Then 8000 (1.079164ms)
+✔ BDD2 Given 101 cents When 50% off Then round to 51 (0.158935ms)
+✔ BDD3 Given invalid inputs When quoted Then reject (0.566577ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.397269
+=== integration ===
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:24.373Z"}
+✔ I1 hold persisted (83.174139ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:24.410Z"}
+GET seat-lock/available/222222222222222222222222 200 []
+✔ I2 active lock excluded (29.935166ms)
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:24.432Z","updatedAt":"2026-12-20T04
+✔ I3 expired hold released (25.02168ms)
+GET seat-lock/available/222222222222222222222222 200 []
+POST seat-lock/lock 400 {"message":"Some seats are not available"}
+✔ I4 booked unavailable (20.973832ms)
+POST reviews 400 {"message":"Review validation failed: rating: Path `rating` (6) is more than maximum allowed value (5)."}
+✔ I5 invalid review creation (24.633457ms)
+POST reviews 201 {"user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":3,"_id":"6b2760701a8c909172ba03f0","createdAt":"2026-12-20T04:58:24.509Z","updatedAt":"2026-12-20T04:58:24.509Z","__v":0}
+PUT reviews/6b2760701a8c909172ba03f0 400 {"message":"Validation failed: rating: Path `rating` (6) is more than maximum allowed value (5)."}
+✔ I6 invalid edit rollback (28.61064ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276070e20929985707008c"}
+POST promocodes/apply 403 {"message":"Offer not applicable"}
+✔ I7 restricted customer (24.1106ms)
+POST promocodes/apply 400 {"message":"Promo not started yet"}
+✔ I8 future promotion (19.833468ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D000 (18.878678ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D001 (16.898034ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D010 (15.958886ms)
+POST promocodes/apply 400 {"message":"Promo is not active"}
+✔ D011 (15.426972ms)
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ D100 (16.269435ms)
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ D101 (18.397538ms)
+POST promocodes/apply 400 {"message":"Promo usage limit reached"}
+✔ D110 (16.060247ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b276070e209299857070125"}
+✔ D111 (14.564327ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 408.616958
+=== system ===
+POST bookings 201 {"message":"Booking created! Complete payment within 5 minutes.","ticket":{"user_id":"444444444444444444444444","show_id":"222222222222222222222222","seats":["333333333333333333333333"],"price_per_seat":100,"total_price":80,"status":"pending","booking_time":"2026-12-20T
+POST bookings/confirm 200 {"message":"Booking confirmed successfully!","ticket":{"_id":"6b2760711a8c909172ba040d","user_id":"444444444444444444444444","show_id":"222222222222222222222222","seats":["333333333333333333333333"],"price_per_seat":100,"total_price":80,"status":"booked","booking_time":
+GET seat-lock/available/222222222222222222222222 200 []
+POST bookings/cancel 200 {"message":"Booking cancelled successfully","ticket":{"_id":"6b2760711a8c909172ba040d","user_id":"444444444444444444444444","show_id":{"is_active":true,"_id":"222222222222222222222222","event_id":"111111111111111111111111","price":100,"start_time":"2026-12-22T04:58:24.9
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:24.979Z","updatedAt":"2026-12-20T04
+✔ S6 pending to booked to refunded (144.640878ms)
+POST bookings 201 {"message":"Booking created! Complete payment within 5 minutes.","ticket":{"user_id":"444444444444444444444444","show_id":"222222222222222222222222","seats":["333333333333333333333333"],"price_per_seat":100,"total_price":100,"status":"pending","booking_time":"2026-12-20
+POST bookings/cancel 200 {"message":"Booking cancelled successfully","ticket":{"_id":"6b2760711a8c909172ba0429","user_id":"444444444444444444444444","show_id":{"is_active":true,"_id":"222222222222222222222222","event_id":"111111111111111111111111","price":100,"start_time":"2026-12-22T04:58:25.0
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:25.091Z","updatedAt":"2026-12-20T04
+✔ S7 cancel pending (50.665473ms)
+GET events/111111111111111111111111 200 {"is_active":true,"championship_type":"Generic","is_featured":false,"_id":"111111111111111111111111","title":"QA Concert","id":"111111111111111111111111"}
+GET events/666666666666666666666666 404 {"message":"Event not found"}
+✔ S1 catalog (18.707696ms)
+POST seat-lock/lock 401 {"error":"Not authorized, no token!"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:25.156Z","updatedAt":"2026-12-20T04
+✔ S2 guest (19.189728ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:25.180Z"}
+POST seat-lock/lock 400 {"message":"Some seats are not available"}
+POST seat-lock/unlock 200 {"message":"Seats unlocked"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:25.175Z","updatedAt":"2026-12-20T04
+✔ S3 double selection (25.974697ms)
+POST reviews 201 {"user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":1,"_id":"6b2760711a8c909172ba0444","createdAt":"2026-12-20T04:58:25.205Z","updatedAt":"2026-12-20T04:58:25.205Z","__v":0}
+PUT reviews/6b2760711a8c909172ba0444 200 {"_id":"6b2760711a8c909172ba0444","user_id":"444444444444444444444444","event_id":"111111111111111111111111","rating":5,"createdAt":"2026-12-20T04:58:25.205Z","updatedAt":"2026-12-20T04:58:25.208Z","__v":0}
+GET reviews/6b2760711a8c909172ba0444 200 {"_id":"6b2760711a8c909172ba0444","user_id":{"_id":"444444444444444444444444","email":"444444444444444444444444@example.invalid","name":"QA4"},"event_id":"111111111111111111111111","rating":5,"createdAt":"2026-12-20T04:58:25.205Z","updatedAt":"2026-12-20T04:58:25.208Z",
+DELETE reviews/6b2760711a8c909172ba0444 200 {"message":"Review deleted"}
+GET reviews/6b2760711a8c909172ba0444 404 {"message":"Review not found"}
+✔ S4 review lifecycle (26.692978ms)
+POST promocodes/apply 404 {"message":"Invalid code"}
+✔ S5 unknown offer (13.544271ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.818581
+=== acceptance ===
+POST promocodes/apply 200 {"total_cents":8000,"discount_percentage":20,"promo_id":"6b27607166987e062522b07c"}
+✔ A4 Given SAVE When quoting 10000 Then pay 8000 (102.442028ms)
+POST promocodes/apply 200 {"total_cents":51,"discount_percentage":50,"promo_id":"6b27607166987e062522b08c"}
+✔ A5 Given half off When quoting 101 Then pay 51 (31.002501ms)
+POST promocodes/apply 400 {"message":"Invalid quote"}
+✔ A6 Given negative amount When quoting Then reject (19.92235ms)
+GET events/111111111111111111111111 200 {"is_active":true,"championship_type":"Generic","is_featured":false,"_id":"111111111111111111111111","title":"QA Concert","id":"111111111111111111111111"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:25.611Z","updatedAt":"2026-12-20T04
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:25.627Z"}
+✔ A1 Given a concert When I select its available seat Then I receive a hold deadline (31.11644ms)
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:25.648Z"}
+POST seat-lock/unlock 200 {"message":"Seats unlocked"}
+GET seat-lock/available/222222222222222222222222 200 [{"_id":"333333333333333333333333","show_id":"222222222222222222222222","seat_config_id":null,"row":1,"row_label":"A","column":1,"seat_label":"A1","status":"available","locked_by":null,"locked_until":null,"createdAt":"2026-12-20T04:58:25.642Z","updatedAt":"2026-12-20T04
+POST seat-lock/lock 200 {"message":"Seats locked successfully","lock_expires":"2026-12-20T05:00:25.662Z"}
+✔ A2 Given my hold When released Then another fan can reserve (34.051523ms)
+POST promocodes/apply 200 {"discount_percentage":20,"promo_id":"6b27607166987e062522b0cd"}
+POST promocodes/apply 400 {"message":"Promo expired"}
+✔ A3 Given a promotion When it expires Then the previous discount is unavailable (24.380433ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 261.322617
