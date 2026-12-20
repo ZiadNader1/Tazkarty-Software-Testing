@@ -1,0 +1,7 @@
+== green run: same commands as .github/workflows/ci.yml ==
+
+Test Suites: 5 passed, 5 total
+Tests:       1 skipped, 32 passed, 33 total
+Snapshots:   0 total
+Time:        9.811 s, estimated 10 s
+Ran all test suites in 4 projects.

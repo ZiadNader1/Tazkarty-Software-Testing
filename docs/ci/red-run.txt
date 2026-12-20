@@ -1,0 +1,3 @@
+    ✕ TC-I-01 POST /api/users/register twice with the same email: second is 400, one user stored (304 ms)
+Test Suites: 1 failed, 4 passed, 5 total
+Tests:       1 failed, 1 skipped, 31 passed, 33 total
