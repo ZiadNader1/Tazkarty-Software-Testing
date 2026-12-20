@@ -41,7 +41,7 @@ jobs:
 
       - name: Static analysis (API)
         run: |
-          npm install --no-save --prefix . eslint@9 @eslint/js globals
+          npm install --no-save --prefix . eslint@9 @eslint/js@9 globals
           npx eslint backend --format stylish | tee lint-backend.txt
 
       - name: Functional suite (component, integration, system, acceptance)
