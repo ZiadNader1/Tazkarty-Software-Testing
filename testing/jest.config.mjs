@@ -12,6 +12,12 @@ export default {
   testTimeout: 60000,
   projects: [
     {
+      displayName: 'bdd',
+      testEnvironment: 'node',
+      transform: {},
+      testMatch: ['<rootDir>/bdd/**/*.steps.mjs'],
+    },
+    {
       displayName: 'component',
       testEnvironment: 'node',
       transform: {},
