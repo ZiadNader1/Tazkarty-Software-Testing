@@ -5,7 +5,6 @@ const seatSchema = new mongoose.Schema(
     show_id: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "Show",
-      ref: "Show",
       required: true,
     },
 

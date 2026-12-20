@@ -1,0 +1,31 @@
+name: Tazkarty QA
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      controlled_failure:
+        type: boolean
+        default: false
+        description: Fail intentionally before functional tests
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Isolated MongoDB
+        run: docker run -d --name qa-mongo -p 127.0.0.1:27017:27017 mongo:7.0.14 --replSet qa --bind_ip_all
+      - name: Install, lint, run tests and collect coverage
+        env:
+          CONTROLLED_FAILURE: ${{ inputs.controlled_failure && '1' || '0' }}
+        run: |
+          set -o pipefail
+          bash qa/ci.sh 2>&1 | tee qa/evidence/ci.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: execution
+          path: qa/evidence/

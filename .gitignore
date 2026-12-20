@@ -30,3 +30,6 @@ coverage/
 # Temporary files
 *.tmp
 *.temp
+
+__pycache__/
+qa/evidence/*/tmp/

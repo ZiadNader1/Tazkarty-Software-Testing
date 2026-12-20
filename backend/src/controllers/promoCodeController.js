@@ -1,3 +1,4 @@
+import {quote} from "../utils/quote.js";
 import PromoCode from "../models/PromoCode.js";
 
 // Create promo
@@ -85,7 +86,22 @@ export const applyPromoCode = async (req, res) => {
       return res.status(400).json({ message: "Promo usage limit reached" });
 
     // If everything is valid
+    if (promo.applicable_users.length) {
+      // Preserve anonymous validation for unrestricted codes only.
+      if (!req.user || !promo.canBeUsedBy(req.user._id))
+        return res.status(403).json({message: "Offer not applicable"})
+    }
+    let total = {}
+    if (req.body.subtotal_cents !== undefined) {
+      try {
+        total = {total_cents: quote(req.body.subtotal_cents, promo.discount_percentage)}
+      } catch (error) {
+        if (!(error instanceof RangeError)) throw error
+        return res.status(400).json({message: error.message})
+      }
+    }
     res.json({
+      ...total,
       discount_percentage: promo.discount_percentage,
       promo_id: promo._id
     });

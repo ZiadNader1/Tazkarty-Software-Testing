@@ -20,6 +20,6 @@ router.put("/:id", protect, admin, updatePromoCode);
 router.delete("/:id", protect, admin, deletePromoCode);
 
 // Public apply
-router.post("/apply", applyPromoCode);
+router.post("/apply", (req, res, next) => req.headers.authorization ? protect(req, res, next) : next(), applyPromoCode);
 
 export default router;

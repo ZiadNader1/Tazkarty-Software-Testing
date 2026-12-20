@@ -90,7 +90,7 @@ export const getAvailableSeats = async (req, res) => {
 
     const seats = await Seat.find({
       show_id: showId,
-      status: { $ne: "booked" },
+      status: "available",
     }).sort({ row: 1, column: 1 });
 
     res.json(seats);

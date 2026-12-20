@@ -14,7 +14,7 @@ export const createReview = async (req, res) => {
 
     res.status(201).json(review);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.name === "ValidationError" ? 400 : 500).json({ message: err.message });
   }
 };
 
@@ -26,7 +26,7 @@ export const getReviewsByEvent = async (req, res) => {
 
     res.json(reviews);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.name === "ValidationError" ? 400 : 500).json({ message: err.message });
   }
 };
 
@@ -40,7 +40,7 @@ export const getReviewById = async (req, res) => {
 
     res.json(review);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.name === "ValidationError" ? 400 : 500).json({ message: err.message });
   }
 };
 
@@ -50,12 +50,12 @@ export const updateReview = async (req, res) => {
     const updated = await Review.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true }
+      { new: true, runValidators: true }
     );
 
     res.json(updated);
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.name === "ValidationError" ? 400 : 500).json({ message: err.message });
   }
 };
 
@@ -65,6 +65,6 @@ export const deleteReview = async (req, res) => {
     await Review.findByIdAndDelete(req.params.id);
     res.json({ message: "Review deleted" });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.status(err.name === "ValidationError" ? 400 : 500).json({ message: err.message });
   }
 };
