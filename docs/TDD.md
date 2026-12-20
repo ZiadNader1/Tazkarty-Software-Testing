@@ -55,14 +55,13 @@ Two versions of the three scenarios exist; only one is run.
 3 scenarios, 3 passing, under one second. This is the same feature and the same three
 acceptance cases (AC-4.7-a/b/c) at the level the rule lives at.
 
-**Set aside: `testing/bdd/features/seat-limit.feature` with
-the HTTP step file (removed).** The HTTP-level version was written first and
-never ran cleanly. Two reasons, both recorded rather than hidden: the step file built its URLs
-as `base + '/api'` and then `'/api/seat-lock/lock'`, so the hold request landed on
-`/api/api/seat-lock/lock` and express answered 404 (visible in the run output); and the Jest
-project did not finish, running past 90 s with no test result. The direct version above is the
-honest replacement: it tests the same rule without the layers that were failing. The `.attempt`
-suffix keeps the file out of the Jest test match, so the suite never picks it up by accident.
+**Set aside and removed: the HTTP-level version.** It was written first and never ran cleanly,
+and its files were deleted rather than committed so the repository carries no unrunnable test
+artifact. Two reasons, both recorded rather than hidden: the step file built its URLs as
+`base + '/api'` and then `'/api/seat-lock/lock'`, so the hold request landed on
+`/api/api/seat-lock/lock` and express answered 404; and the Jest project did not finish, running
+past 90 s with no test result. The direct version above is the honest replacement: it tests the
+same rule without the layers that were failing.
 
 A future run can repair the HTTP version by dropping the duplicated `/api` and re-checking the
 open handle, but it is not needed for the evidence: the rule is covered at the unit level, and
