@@ -1,10 +1,16 @@
 import mongoose from 'mongoose';
+import 'dotenv/config';
 import Show from './src/models/Show.js';
 import Seat from './src/models/Seat.js';
 import Hall from './src/models/Hall.js';
 
-// Hardcoded URI to avoid env issues
-const MONGO_URI = "mongodb+srv://ziad320230146_db_user:Ziadnader1234@cluster0.7iirq6q.mongodb.net/tazkarty?retryWrites=true&w=majority";
+// Read from the environment. The connection string must never be committed:
+// this file previously carried a live Atlas credential in plain text.
+const MONGO_URI = process.env.MONGO_URI;
+if (!MONGO_URI) {
+  console.error('MONGO_URI is not set. Export it (or put it in backend/.env) before running this script.');
+  process.exit(1);
+}
 
 const generateSeatsForShows = async () => {
     try {

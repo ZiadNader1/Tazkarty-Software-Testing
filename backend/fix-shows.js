@@ -9,7 +9,11 @@ dotenv.config();
 
 const fixShows = async () => {
     try {
-        const MONGO_URI = "mongodb+srv://ziad320230146_db_user:Ziadnader1234@cluster0.7iirq6q.mongodb.net/tazkarty?retryWrites=true&w=majority";
+        const MONGO_URI = process.env.MONGO_URI;
+        if (!MONGO_URI) {
+            console.error('MONGO_URI is not set. Export it (or put it in backend/.env) before running this script.');
+            process.exit(1);
+        }
         await mongoose.connect(MONGO_URI);
         console.log('Connected to MongoDB');
 
