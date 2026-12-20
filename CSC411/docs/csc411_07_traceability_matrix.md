@@ -120,7 +120,7 @@ The automation engineer's register runs to D-20. Five of those entries are the e
 | D-10 | Endpoints return other users' data without a token (notifications, search history, AI conversations, recent bookings) | FR-7.4 | MR-02; their D-19 | S2 | Open, confirmed by execution |
 | D-11 | README contradicts the code and the deployment (Angular version, live API, architecture) | - | CT-06 | S4 | Open |
 | D-12 | No `.env.example`; a parallel 2-minute seat-lock API contradicts the 5-minute booking hold | FR-3.6 | SA-08, package G10/G11 | S3 | Open |
-| D-13 | Server does not enforce the 10-seat limit; the client alone did | FR-4.7 | MR-01; branch `a5f3c17`, merged fast-forward into `main` | S2 | **Closed**: verified by TC-TDD-01 to TC-TDD-03, three BDD scenarios and the `main` run of 36 tests (35 pass, 1 skipped) |
+| D-13 | Server does not enforce the 10-seat limit; the client alone did | FR-4.7 | MR-01; branch `51d9538`, merged fast-forward into `main` | S2 | **Closed**: verified by TC-TDD-01 to TC-TDD-03, three BDD scenarios and the `main` run of 36 tests (35 pass, 1 skipped) |
 | D-14 | Malformed search pattern reaches `new RegExp` and returns 500 instead of 400 (found by TC-I-08; same root cause as D-02) | FR-2.2, FR-2.3 | TC-I-08 (execution, DEF-01) | S2 | Open |
 | D-15 | `generateShowSeats` cannot satisfy the Seat schema: it writes `row` and `column`, the schema requires `row_label` and `seat_label` (their D-20) | FR-3.2 (admin path) | component check on `utils/seatGenerator.js` | S3 | Open |
 | D-16 | A database credential is committed inline in two backend scripts (`generate-seats.js`, `fix-shows.js`) | none: repository hygiene, not product behaviour | their SA-04; verified in the clone at `1d258a0` | S1 | Open, needs the password rotated |

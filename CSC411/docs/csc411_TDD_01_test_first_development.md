@@ -5,7 +5,7 @@
 **Date:** 20 December 2026
 **Prepared by:** test lead, from the branch evidence produced by the automation and performance engineer
 **Feature:** server-side enforcement of the ten-seat booking limit (FR-4.7)
-**Branch:** `feature/server-seat-limit`, five commits from `1dc6485` to `a5f3c17`, regression at `6d2d903`, merged fast-forward into `main`
+**Branch:** `feature/server-seat-limit`, five commits from `7a9c339` to `51d9538`, regression at `30d6faa`, merged fast-forward into `main`
 
 ---
 
@@ -27,9 +27,9 @@ Three things happened in this order, and the order is the point:
 
 | ID | Committed at | State at commit time |
 |----|--------------|----------------------|
-| AC-4.7-a | `1dc6485` | Red: no implementation existed |
-| AC-4.7-b | `1dc6485` | Red: no implementation existed |
-| AC-4.7-c | `1dc6485` | Red: no implementation existed |
+| AC-4.7-a | `7a9c339` | Red: no implementation existed |
+| AC-4.7-b | `7a9c339` | Red: no implementation existed |
+| AC-4.7-c | `7a9c339` | Red: no implementation existed |
 
 The three cases state the acceptance conditions for the rule: the boundary at ten seats, the rejection at eleven, and the same rule on the seat-hold path. Their exact wording lives with the suite; the cycles below are the record of what it took to make them pass.
 
@@ -37,11 +37,11 @@ The three cases state the acceptance conditions for the rule: the boundary at te
 
 | Commit | Cycle | What was expected | What happened |
 |--------|-------|-------------------|---------------|
-| `faa5e0e` | RED, cycle 1 | TC-TDD-01: eleven seats answer 400 | Answered 201. The API booked eleven seats: the defect reproduced in a test |
-| `5303988` | GREEN, cycle 1 | The guard rejects more than ten | Guard added. TC-TDD-02 then went red: the first cut compared `>= 10`, so exactly ten seats were refused |
-| `4e561d7` | GREEN, cycle 2 | Ten accepted, eleven refused | Comparison corrected to `> limit`, the limit named as a constant. Both boundary cases pass |
-| `a5f3c17` | GREEN, cycle 3 | The rule holds on every path that takes seats | TC-TDD-03 was written first and went red: the seat-hold path took eleven seats and answered 200. The guard moved into `backend/src/utils/seatLimit.js` and both hold paths now call it |
-| `6d2d903` | Regression | The new rule breaks nothing | 33 tests: 32 pass, 1 skipped. The 30 catalogue cases unchanged at 28 pass, 1 fail, 1 blocked |
+| `3209157` | RED, cycle 1 | TC-TDD-01: eleven seats answer 400 | Answered 201. The API booked eleven seats: the defect reproduced in a test |
+| `23fdf8c` | GREEN, cycle 1 | The guard rejects more than ten | Guard added. TC-TDD-02 then went red: the first cut compared `>= 10`, so exactly ten seats were refused |
+| `f64420c` | GREEN, cycle 2 | Ten accepted, eleven refused | Comparison corrected to `> limit`, the limit named as a constant. Both boundary cases pass |
+| `51d9538` | GREEN, cycle 3 | The rule holds on every path that takes seats | TC-TDD-03 was written first and went red: the seat-hold path took eleven seats and answered 200. The guard moved into `backend/src/utils/seatLimit.js` and both hold paths now call it |
+| `30d6faa` | Regression | The new rule breaks nothing | 33 tests: 32 pass, 1 skipped. The 30 catalogue cases unchanged at 28 pass, 1 fail, 1 blocked |
 
 ### 4.1 What each cycle actually caught
 
