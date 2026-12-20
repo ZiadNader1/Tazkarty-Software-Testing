@@ -11,6 +11,9 @@ import TrainSeat from "../models/TrainSeat.js";
 import qrcode from "qrcode";
 import { sendNotificationToUser } from "../services/socketService.js";
 
+// FR-4.7: one name for the rule, used by the guard below and by its message.
+const MAX_SEATS_PER_BOOKING = 10;
+
 // =====================================================
 // STEP 1: CREATE BOOKING (Lock Seats + Pending Ticket)
 // =====================================================
@@ -26,9 +29,9 @@ export const createBooking = async (req, res) => {
 
   // FR-4.7: a booking holds at most ten seats. The client blocks an eleventh
   // seat, but the API is the only authority that matters.
-  if (seatIds.length >= 10) {
+  if (seatIds.length >= MAX_SEATS_PER_BOOKING) {
     return res.status(400).json({
-      message: "A booking can hold at most 10 seats"
+      message: `A booking can hold at most ${MAX_SEATS_PER_BOOKING} seats`
     });
   }
 
