@@ -1,0 +1,30 @@
+✖ BDD1 Given 10000 cents When 20% off Then 8000 (1.532372ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.735864
+
+✖ failing tests:
+
+test at backend/qa/quote.mjs:4:1
+✖ BDD1 Given 10000 cents When 20% off Then 8000 (1.532372ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  null !== 8000
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/3633b2ff2e16/sut/backend/qa/quote.mjs:4:65)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 8000,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
