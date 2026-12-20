@@ -61,34 +61,22 @@ export const registerUser = async (req, res) => {
       <p>Link expires in 24 hours.</p>
     `;
 
-    try {
-      await sendEmail({
-        email: user.email,
-        subject: "Verify your email - Tazkarty",
-        html: message,
-      });
-
-      res.status(201).json({
-        message: "Registration successful! Please check your email to verify your account.",
-        success: true
-      });
-    } catch (emailError) {
+    // The registration response must never depend on the mail server. On a host
+    // that blocks outbound SMTP the send never completes, and awaiting it left the
+    // client waiting on an open request while the account had already been created.
+    // Send the verification mail in the background and log a failure instead.
+    sendEmail({
+      email: user.email,
+      subject: "Verify your email - Tazkarty",
+      html: message,
+    }).catch((emailError) => {
       console.error("❌ Email sending failed:", emailError.message);
+    });
 
-
-      // Do NOT revert the user creation. Allow manual verification.
-      // user.emailVerificationToken = undefined;
-      // user.emailVerificationExpire = undefined;
-      // await user.save();
-
-      return res.status(201).json({
-        message: "Registration successful! Email sending failed, check server console for verification link.",
-        success: true,
-        devWarning: "Email failed",
-        verifyUrl: process.env.NODE_ENV === 'development' ? verifyUrl : undefined
-      });
-    }
-
+    return res.status(201).json({
+      message: "Registration successful! Please check your email to verify your account.",
+      success: true,
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
