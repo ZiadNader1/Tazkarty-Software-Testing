@@ -13,13 +13,16 @@ const report = JSON.parse(fs.readFileSync(input, 'utf8'));
 // Defects observed during execution. IDs are local to this run and are mapped
 // to the design-document defect register in docs/DEFECTS.md.
 const defects = {
-  'TC-I-08': { id: 'DEF-01', note: 'search=( reaches RegExp and answers 500; expected 400 with a validation message' },
+  'TC-I-08': { id: 'D-14', note: 'search=( reaches RegExp and answers 500; expected 400 with a validation message' },
 };
 
 const rows = [];
 for (const suite of report.testResults) {
   for (const t of suite.assertionResults) {
-    const title = t.fullName || t.title;
+    // Use the test's own title, not the full name: a describe block can name two
+    // cases ("TC-I-06 / TC-I-07"), and the full name would then label both rows
+    // with the first id.
+    const title = t.title;
     const id = (title.match(/TC-[CISA]-\d{2}/) || [])[0];
     if (!id) continue;
     let status;
